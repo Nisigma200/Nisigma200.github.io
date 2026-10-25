@@ -1069,6 +1069,10 @@ header .contents {
   height: 50px;
 }
 
+.footer_logo {
+  width: 250px;
+}
+
 .nav-drawer {
   display: flex;
   align-items: center;
