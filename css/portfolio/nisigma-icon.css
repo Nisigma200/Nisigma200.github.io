@@ -25,6 +25,15 @@
     padding: 20px;
 }
 
+.logokanji {
+    display: inline-block;
+    width: 230px;
+    height: 150px;
+    text-align: center;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 20px;
+}
 
 .icon svg,
 .logotype svg {
