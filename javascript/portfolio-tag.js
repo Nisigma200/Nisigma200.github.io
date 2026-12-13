@@ -119,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 絞り込み・並び替えでカードが詰まるときの移動を滑らかにする（FLIPアニメーション）
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let flipCleanupTimer = null;
 
     const clearFlipStyles = () => {
@@ -135,12 +134,11 @@ document.addEventListener("DOMContentLoaded", () => {
     };
 
     function updateDisplay(animate = true) {
-        const shouldAnimate = animate && !prefersReducedMotion.matches;
         // 前回のアニメーション途中なら打ち切り、現在のレイアウト位置を移動前として測る
-        if (shouldAnimate) {
+        if (animate) {
             clearFlipStyles();
         }
-        const firstRects = shouldAnimate
+        const firstRects = animate
             ? new Map(cards
                 .filter((card) => !card.classList.contains("is-hidden"))
                 .map((card) => [card, card.getBoundingClientRect()]))
