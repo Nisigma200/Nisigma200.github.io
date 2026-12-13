@@ -119,16 +119,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // 絞り込み・並び替えでカードが詰まるときの移動を滑らかにする（FLIPアニメーション）
-    let flipCleanupTimer = null;
+    // CSS transitionではなくWeb Animations APIで動かす。
+    // transition方式は、カード側のtransition・transition-delay・hoverのtransformや
+    // 「視差効果を減らす」設定の影響を受けて動かない場合があるため。
+    let flipAnimations = [];
 
-    const clearFlipStyles = () => {
-        if (flipCleanupTimer !== null) {
-            clearTimeout(flipCleanupTimer);
-            flipCleanupTimer = null;
-        }
+    const cancelFlipAnimations = () => {
+        flipAnimations.forEach((animation) => animation.cancel());
+        flipAnimations = [];
         cards.forEach((card) => {
-            card.style.transform = "";
-            card.style.transition = "";
             card.style.zIndex = "";
         });
     };
@@ -136,7 +135,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function updateDisplay(animate = true) {
         // 前回のアニメーション途中なら打ち切り、現在のレイアウト位置を移動前として測る
         if (animate) {
-            clearFlipStyles();
+            cancelFlipAnimations();
         }
         const firstRects = animate
             ? new Map(cards
@@ -178,21 +177,26 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             });
 
+            // 移動前の位置から本来の位置へアニメーションする
             movingCards.forEach(({ card, dx, dy }) => {
-                card.style.transition = "none";
-                card.style.transform = `translate(${dx}px, ${dy}px)`;
                 card.style.zIndex = "1";
+                const animation = card.animate(
+                    [
+                        { transform: `translate(${dx}px, ${dy}px)` },
+                        { transform: "translateY(0) scale(1)" },
+                    ],
+                    {
+                        duration: 600,
+                        easing: "cubic-bezier(.22, .61, .36, 1)",
+                    }
+                );
+                flipAnimations.push(animation);
+                animation.finished
+                    .catch(() => {})
+                    .finally(() => {
+                        card.style.zIndex = "";
+                    });
             });
-
-            if (movingCards.length > 0) {
-                // 戻した位置を確定させてから、本来の位置へtransitionで移動させる
-                void cardGrid.offsetWidth;
-                movingCards.forEach(({ card }) => {
-                    card.style.transition = "transform 0.45s cubic-bezier(.22, 1, .36, 1)";
-                    card.style.transform = "";
-                });
-                flipCleanupTimer = setTimeout(clearFlipStyles, 500);
-            }
         }
 
         updateURLParams();
