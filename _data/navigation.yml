@@ -1,0 +1,16 @@
+# ヘッダー／フッター共通のナビゲーション
+# footer_only: フッターのみ表示 / mobile_only: ヘッダーではモバイル時のみ表示
+- label: HOME
+  url: /
+  footer_only: true
+- label: Portfolio
+  url: /portfolio/
+- label: CONTACT
+  url: /contact/
+- label: Sitemap
+  url: /sitemap/
+  mobile_only: true
+- label: Privacy Policy
+  footer_label: Privacy policy
+  url: /policy/privacy-policy/
+  mobile_only: true

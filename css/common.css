@@ -104,7 +104,7 @@ h1:before {
 }
 
 h2,
-.normal_tytle {
+.normal-title {
   position: relative;
   padding: 1rem 2rem;
   border-left: 5px solid var(--color-main);
@@ -148,30 +148,30 @@ body {
   min-height: 100vh;
 }
 
-.AweSomeFont-Free,
-.AweSomeFont-Free2,
-.AweSomeFont-Brands {
+.awesome-font-free,
+.awesome-font-free2,
+.awesome-font-brands {
   font-style: normal;
   font-variant: normal;
   text-rendering: auto;
   -webkit-font-smoothing: antialiased;
 }
 
-.AweSomeFont-Free,
-.AweSomeFont-Free2 {
+.awesome-font-free,
+.awesome-font-free2 {
   font-family: "Font Awesome 7 Free";
 }
 
-.AweSomeFont-Brands {
+.awesome-font-brands {
   font-family: "Font Awesome 7 Brands";
 }
 
-.AweSomeFont-Free {
+.awesome-font-free {
   font-weight: 900;
 }
 
-.AweSomeFont-Free2,
-.AweSomeFont-Brands {
+.awesome-font-free2,
+.awesome-font-brands {
   font-weight: 400;
 }
 

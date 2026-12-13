@@ -1,0 +1,128 @@
+# リンクページのアカウント一覧。description はHTML可（<br>等）。
+sections:
+- accounts:
+  - logo_class: account-logo-twitter awesome-font-brands
+    name: '@Nisigma_200'
+    url: https://x.com/nisigma_200
+    description: メインアカウント<br>別に見なくてもいいアカウント
+  - logo_class: account-logo-twitter awesome-font-brands
+    name: '@Nisigma_200_Sub'
+    url: https://x.com/Nisigma_200_Sub
+    description: サブアカウント<br>リア友専用アカウント
+  - logo_class: account-logo-discord awesome-font-brands
+    name: nisigma200（439632632804802581）
+    description: Discordアカウント
+  - logo_class: account-logo-github awesome-font-brands
+    name: Nisigma200
+    url: https://github.com/Nisigma200
+    description: GitHubアカウント
+  - logo_class: account-logo-qiita
+    name: '@nisigma'
+    url: https://qiita.com/nisigma
+    description: Qiitaアカウント
+  - logo_class: account-logo-youtube awesome-font-brands
+    name: 西隈
+    url: https://www.youtube.com/channel/UCoOy_Fl2Xw-z3GYITcmHlew
+    description: 新YouTubeアカウント。使用用途は決めてない。
+- title: 共同管理
+  accounts:
+  - logo_class: account-logo-ohoo
+    name: 『おちてはじまり、おちておわる』公式サイト
+    url: https://ochitehajimari-ochiteowaru.github.io/
+    description: ゲーム『おちてはじまり、おちておわる』の公式サイト。<br>西隈が作成、管理、運営担当
+  - logo_class: account-logo-twitter awesome-font-brands
+    name: '@ochite_H_O'
+    url: https://x.com/ochite_H_O
+    description: ゲーム『おちてはじまり、おちておわる』公式アカウント
+  - logo_class: account-logo-github awesome-font-brands
+    name: ochitehajimari-ochiteowaru
+    url: https://github.com/ochitehajimari-ochiteowaru
+    description: GitHubアカウント
+- title: その他のアカウント
+  accordion: true
+  subsections:
+  - heading: 動いてないけど管理はしてるアカウント
+    heading_class: normal-title
+    accounts: []
+  - heading: 西隈のもう使ってないアカウント
+    accounts:
+    - logo_class: account-logo-twitter awesome-font-brands
+      name: '@Major__exe'
+      url: https://x.com/Major__exe
+      description: 名義を西隈に一本化しようと思ったけど、このアカウントのユーザー名が取られたら、色んなところに貼ってるTwitterアカウントのURLがおかしくなるからと思って取り直した延命用アカウント。<br>ちゃんと本物です。
+    - logo_class: account-logo-discord awesome-font-brands
+      name: major_exe（710377016398053446）
+      description: Discordサブアカウント
+    - logo_class: account-logo-misskey
+      name: '@24s'
+      url: https://misskey.io/@24s
+      description: いっとき超有名になって誰も移らず、Twitterと共に逝くことを決意したあのmisskey。<br>出たてでユーザー名取れたから、24sとかいう超短いユーザー名。
+    - logo_class: account-logo-misskey
+      name: '@Major_exe'
+      url: https://misskey.io/@Major_exe
+      description: サブアカ
+    - logo_class: account-logo-youtube awesome-font-brands
+      name: 少佐.exe〈Major.exe〉 / 西隈
+      url: https://www.youtube.com/channel/UCTK8mNBz6xS_U81KIg79I2A
+      description: 無言Live映像とクソコラ動画の宝庫（宝とは言っていない。）
+    - logo_class: account-logo-twitch awesome-font-brands
+      name: Major_exe
+      url: https://www.twitch.tv/major_exe
+      description: もう動く予定はないTwitch
+    - logo_class: account-logo-amazon awesome-font-brands
+      name: ほしいものリスト
+      url: https://www.amazon.co.jp/hz/wishlist/ls/3UNE8WOTOA8RG?ref_=wl_share
+      description: 6年前にほしかったもの
+    - logo_class: account-logo-github awesome-font-brands
+      name: Majorexe-Nishiguma
+      url: https://github.com/Majorexe-Nishiguma
+      description: GitHubアカウント<br>本当に覚えていなかった。このサイトを作るのにパスワードマネージャー見てたら身に覚えのないユーザー名があってログインできた。<br>中身何もない。アイコンすら設定してなかったっぽい。<br>おそらく、FADホームページ作ろうとしてアカウント取得したけど、アカ分けたくなって使わなかったんじゃなかろうか……
+  - heading: FAD関係
+    accounts:
+    - logo_class: account-logo-fad
+      name: FAD公式サイト
+      url: https://fadserver.github.io/FAD/
+      description: 今は亡き、知る人ぞ知る「全自動<span class="torikesi">バグ</span>生成ダンジョン」の公式サイト<br>このサイトが雰囲気FAD公式サイトに似てるのは、ソースをコピペして使ってるから。
+    - logo_class: account-logo-github awesome-font-brands
+      name: FADserver
+      url: https://github.com/FADserver
+      description: GitHubアカウント
+    - logo_class: account-logo-fad
+      name: 旧FAD公式サイト
+      url: https://sites.google.com/view/fad-info/%E3%83%9B%E3%83%BC%E3%83%A0
+      description: マジで何年前なんっていうサイト。生きてて感動した。
+    - logo_class: account-logo-twitter awesome-font-brands
+      name: '@FADserver'
+      url: https://x.com/FADserver
+      description: FAD用アカウント<br>メインのFAD用アカウント
+    - logo_class: account-logo-twitter awesome-font-brands
+      name: '@FADserver_talk'
+      url: https://x.com/FADserver_talk
+      description: FAD用アカウント<br>確か、FADのメンション付いたツイートに返信する用アカウントだったはず（2021年くらいの記憶）
+    - logo_class: account-logo-line awesome-font-brands
+      name: FADserver公式LINE
+      url: https://lin.ee/eZ3sGPj
+      description: 一応まだ友だち登録したら返答してくれるはず。<br>さすが大企業。何年も放置してるやつでも保持してくれてるっぽい。
+    - logo_class: account-logo-site awesome-font-free
+      name: Japan Minecraft Server
+      url: https://minecraft.jp/servers/FAD.f5.si
+      description: まだHPがなかった時代に使ってたサーバー解放状況を知らせるサイト
+    - logo_class: account-logo-wiki awesome-font-free
+      name: FAD公式Wikiです！
+      url: https://minecraft.jp/servers/FAD.f5.si
+      description: まだHPがなかった時代に使ってたホームページモドキ。GoogleSiteで表が作れなかったからこっちで作ってた気がする。
+    - logo_class: account-logo-wiki awesome-font-free
+      name: FAD公式掲示板です！
+      url: https://minecraft.jp/servers/FAD.f5.si
+      description: 確か、質問とか用に作ったけど使わなかった記憶。
+  - heading: 西隈の管理下から離れているもの・不明なもの
+    heading_class: normal-title
+    accounts:
+    - logo_class: account-logo-site awesome-font-free
+      name: 役職の多い料理店公式ホームページ
+      url: https://sites.google.com/view/thestoreofmanyroles
+      description: GoogleSiteで作ったホームページ。どのアカウントで作ったかわからなくなっちゃった。<br>もしかしたらホウプのアカウントで作ってたかも……？<br>何にせよ西隈はさわれないのでクレームは入れないでね。
+    - logo_class: account-logo-youtube awesome-font-brands
+      name: novel known
+      url: https://www.youtube.com/@novelknown3913
+      description: 西隈がロゴデザインした。<br>このチャンネルの設定したのが西隈だから、もしかしたら、役職店の公式ホームページと同じGoogleアカウントだったかも……？<br>こっちも管理下から離れてます。

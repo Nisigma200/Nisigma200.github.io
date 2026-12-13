@@ -1,0 +1,9 @@
+{% comment %}
+  WebP 優先の picture 要素。jpg/jpeg/png は同名 .webp を source に出す。
+  include.src / include.alt / include.class（img）/ include.picture_class / include.loading
+{% endcomment %}
+{% assign webp_src = include.src | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
+<picture{% if include.picture_class %} class="{{ include.picture_class }}"{% endif %}>
+    {% if webp_src != include.src %}<source srcset="{{ webp_src | relative_url }}" type="image/webp">{% endif %}
+    <img src="{{ include.src | relative_url }}" alt="{{ include.alt }}"{% if include.class %} class="{{ include.class }}"{% endif %}{% if include.loading %} loading="{{ include.loading }}"{% endif %}>
+</picture>

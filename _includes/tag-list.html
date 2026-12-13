@@ -1,0 +1,26 @@
+{% comment %}
+  カテゴリ／タグのチップ一覧。
+  include.items: 表示する値の配列
+  include.kind: "category" または "tag"（リンク先パラメータとラベルクラスに使う）
+  include.link: true ならリンク、false なら span
+  include.icon: 見出しアイコンの Font Awesome クラス（省略可）
+{% endcomment %}
+{% if include.kind == "category" %}
+{% assign container_class = "card-filters" %}
+{% assign label_class = "filter-label" %}
+{% else %}
+{% assign container_class = "card-tags" %}
+{% assign label_class = "tag-label" %}
+{% endif %}
+<div class="{{ container_class }}">
+    <span class="title-tag awesome-font-free">{% if include.icon %}<span class="fa-solid {{ include.icon }}"></span>{% endif %}</span>
+    {% for item in include.items %}
+    {% assign slug = item | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
+    {% capture chip_class %}{{ label_class }}{% if site.data.logos.valid contains slug %} inline-logo {{ slug }}{% endif %} clickable-tag{% endcapture %}
+    {% if include.link %}
+    <a href="/portfolio/?{{ include.kind }}={{ item | url_encode }}" class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</a>
+    {% else %}
+    <span class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</span>
+    {% endif %}
+    {% endfor %}
+</div>

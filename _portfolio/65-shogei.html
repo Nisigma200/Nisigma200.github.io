@@ -18,25 +18,7 @@ breadcrumb_label: 第65回日本書道芸術院展
 ---
 
 <h2>作品</h2>
-<div class="img-frame">
-    <div class="shodo-slider-container" style="--position: 50%;">
-        <!-- ベース画像 (作品) -->
-        <picture class="shodo-base-picture">
-            <source srcset="/image/portfolio/65-shogei/pic_001.webp" type="image/webp">
-            <img src="/image/portfolio/65-shogei/pic_001.jpg" alt="作品" class="shodo-slider-img">
-        </picture>
-        <!-- 上層画像 (釈文側） -->
-        <picture class="shodo-overlay-picture">
-            <img src="/image/portfolio/65-shogei/pic_001_reason.svg" alt="作品の釈文" class="shodo-slider-img">
-        </picture>
-        <!-- 境界線と操作ハンドル -->
-        <div class="shodo-slider-line"></div>
-        <div class="shodo-slider-handle"></div>
-        <!-- スライド操作用透明レンジインプット -->
-        <input type="range" min="0" max="100" value="50" class="shodo-slider-range" id="shodoSliderRange" aria-label="作品と釈文の比較スライダー">
-    </div>
-    <p>作品</p>
-</div>
+{% include shodo-slider.html dir="65-shogei" %}
 
 <h2>釈文</h2>
 <blockquote>

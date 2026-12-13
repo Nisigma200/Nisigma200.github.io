@@ -1,0 +1,19 @@
+{% assign logo_class = include.account.logo_class | default: include.logo_class %}
+{% assign account_name = include.account.name | default: include.name %}
+{% assign account_url = include.account.url | default: include.url %}
+{% assign description = include.account.description | default: include.description %}
+<div class="account">
+  <div class="account-logo {{ logo_class }}" aria-hidden="true"></div>
+  <p class="account-name">
+    {% if account_url %}
+    <a href="{{ account_url }}" target="_blank" rel="noopener">
+      <span class="a_blank name">{{ account_name }}</span>
+    </a>
+    {% else %}
+    <span class="name">{{ account_name }}</span>
+    {% endif %}
+    {% if description %}
+    <span{% unless include.description_class == "" %} class="{{ include.description_class | default: 'explanation' }}"{% endunless %}>{{ description }}</span>
+    {% endif %}
+  </p>
+</div>

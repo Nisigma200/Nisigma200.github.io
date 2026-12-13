@@ -17,15 +17,7 @@ update-date: 2026-07-31
 <p>骨密堂様は、本物の魚の骨を使ったアクセサリーなどの制作、販売を行っています。<br>
     日常使いにピッタリな、骨を身近に身につけられる作品が多くあります。種類も豊富で意欲的に活動されています。<br>
     そんな骨密堂様よりアクセサリーの台紙等に用いるロゴタイプの作成を承りました。</p>
-<div class="account">
-    <div class="account-logo account-logo-twitter AweSomeFont-Brands"></div>
-    <p class="account-name">
-        <a href="https://x.com/fishskull_hone" target="_blank" rel="noopener">
-            <span class="a_blank name">@fishskull_hone</span>
-        </a>
-        <span class="explanation">骨密堂公式アカウント</span>
-    </p>
-</div>
+{% include account.html logo_class="account-logo-twitter awesome-font-brands" name="@fishskull_hone" url="https://x.com/fishskull_hone" description="骨密堂公式アカウント" %}
 
 <h2>説明</h2>
 <p>本作品群は、伝統的な篆書表現を骨の美しい曲線に合わせて視覚的な再構築を試みた現代書作品である。
@@ -45,32 +37,20 @@ update-date: 2026-07-31
 <br>
 <div class="image-gallery">
     <div class="img-frame">
-        <picture>
-            <source srcset="/image/portfolio/kotsumitsudou/kotsu.webp" type="image/webp">
-            <img src="/image/portfolio/kotsumitsudou/kotsu.jpg" alt="骨" class="normal_img">
-        </picture>
+        {% include picture.html src="/image/portfolio/kotsumitsudou/kotsu.jpg" alt="骨" class="normal_img" %}
         <p>生データの骨</p>
     </div>
     <div class="img-frame">
-        <picture>
-            <source srcset="/image/portfolio/kotsumitsudou/mitsu.webp" type="image/webp">
-            <img src="/image/portfolio/kotsumitsudou/mitsu.jpg" alt="密" class="normal_img">
-        </picture>
+        {% include picture.html src="/image/portfolio/kotsumitsudou/mitsu.jpg" alt="密" class="normal_img" %}
         <p>生データの密</p>
     </div>
     <div class="img-frame">
-        <picture>
-            <source srcset="/image/portfolio/kotsumitsudou/dou.webp" type="image/webp">
-            <img src="/image/portfolio/kotsumitsudou/dou.jpg" alt="堂" class="normal_img">
-        </picture>
+        {% include picture.html src="/image/portfolio/kotsumitsudou/dou.jpg" alt="堂" class="normal_img" %}
         <p>生データの堂</p>
     </div>
 </div>
 <div class="img-frame">
-    <picture>
-        <source srcset="/image/portfolio/kotsumitsudou/pic_001.webp" type="image/webp">
-        <img src="/image/portfolio/kotsumitsudou/pic_001.jpg" alt="骨密堂のロゴ" class="normal_img">
-    </picture>
+    {% include picture.html src="/image/portfolio/kotsumitsudou/pic_001.jpg" alt="骨密堂のロゴ" class="normal_img" %}
     <p>ロゴタイプ</p>
 </div>
 
@@ -83,9 +63,6 @@ update-date: 2026-07-31
 <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
 
 <div class="img-frame">
-    <picture>
-        <source srcset="/image/portfolio/kotsumitsudou/pic_002.webp" type="image/webp">
-        <img src="/image/portfolio/kotsumitsudou/pic_002.jpg" alt="骨密堂の商品例" class="normal_img">
-    </picture>
+    {% include picture.html src="/image/portfolio/kotsumitsudou/pic_002.jpg" alt="骨密堂の商品例" class="normal_img" %}
     <p>骨密堂の商品例</p>
 </div>
