@@ -3,6 +3,32 @@ description: 西隈（ニシグマ）の個人サイト
 baseurl: ""
 url: "https://nisigma200.github.io"
 
+author:
+    name: 西隈
+    alternate_name: 楓石
+    email: nisigma.200@gmail.com
+    x_username: Nisigma_200
+    job_title: "Software Engineer and Calligrapher (システムエンジニア・書家)"
+    same_as:
+        - "https://x.com/Nisigma_200"
+        - "https://github.com/Nisigma200"
+        - "https://qiita.com/nisigma"
+
+analytics:
+    ga_id: G-68E3KJBX33
+    clarity_id: x85ci22dsk
+
+search:
+    cse_id: b636ccbd39f214f4a
+
+verification:
+    bing: A9BE9BEB8C6C4E1E2D92625111103CF1
+
+fonts:
+    - "https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap"
+    - "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Michroma&family=Oswald:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap"
+    - "https://use.fontawesome.com/releases/v7.2.0/css/all.css"
+
 plugins:
     - jekyll-sitemap
 

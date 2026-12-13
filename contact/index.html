@@ -1,20 +1,17 @@
 ---
 layout: default
-title: 西隈サイト | CONTACT
+title: CONTACT
 description: "お問い合わせ先や各プロジェクトの連絡方法をまとめたコンタクトページです。"
 css_path:
 - css/contact/index.css
 create-date: 2026-02-15
 update-date: 2026-02-15
-breadcrumbs:
-- { name: "ホーム", url: "/", icon: "home" }
-- { name: "CONTACT", url: null, icon: "paper" }
 ---
 
 <h1>CONTACT</h1>
 <h2 class="normal_tytle">メールアドレス</h2>
-<a href="mailto:nisigma.200@gmail.com" class="a_blank" rel="noopener">
-  <span class="mail AweSomeFont-Free2"></span>nisigma.200@gmail.com
+<a href="mailto:{{ site.author.email }}" class="a_blank" rel="noopener">
+  <span class="mail AweSomeFont-Free2"></span>{{ site.author.email }}
 </a>
 <h2 class="normal_tytle"><a class="a_blank" target="_blank" rel="noopener"
     href="https://fadserver.github.io/FAD/">FADサーバー</a>についてのお問い合わせ</h2>

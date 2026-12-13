@@ -1,15 +1,13 @@
 ---
 layout: default
-title: 西隈サイト | Portfolio
+title: Portfolio
 description: "制作実績やデザイン・開発・運営・書道作品を一覧できるポートフォリオページです。"
 css_path:
 - css/portfolio/index.css
 js_path: javascript/portfolio-tag.js
 create-date: 2026-02-16
 update-date: 2026-09-21
-breadcrumbs:
-- { name: "ホーム", url: "/", icon: "home" }
-- { name: "Portfolio", url: null, icon: "folder" }
+breadcrumb_icon: folder
 ---
 
 <h1>Portfolio</h1>
@@ -81,7 +79,7 @@ breadcrumbs:
                     <div class="card-date-info">
                         <time datetime="{{ item.create-date | date: '%Y-%m-%d' }}"><span class="card-date"></span>{{ item.create-date | date: '%Y.%m.%d' }}</time>
                     </div>
-                    <h2 class="card-title">{{ item.title | slice: 8, item.title.size }}</h2>
+                    <h2 class="card-title">{{ item.title }}</h2>
                     <p class="card-excerpt">
                         {{ item.excerpt | strip_html | truncate: 120 }}
                     </p>
