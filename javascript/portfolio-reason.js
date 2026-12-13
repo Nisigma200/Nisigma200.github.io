@@ -1,7 +1,10 @@
-const sliderRange = document.getElementById("shodoSliderRange");
-const sliderContainer = document.querySelector(".shodo-slider-container");
+// 書道作品と釈文の比較スライダー（1ページに複数あってもそれぞれ動く）
+document.querySelectorAll(".shodo-slider-container").forEach((sliderContainer) => {
+    const sliderRange = sliderContainer.querySelector(".shodo-slider-range");
+    if (!sliderRange) {
+        return;
+    }
 
-if (sliderRange && sliderContainer) {
     sliderRange.addEventListener("input", (event) => {
         sliderContainer.style.setProperty("--position", `${event.target.value}%`);
     });
@@ -13,4 +16,4 @@ if (sliderRange && sliderContainer) {
             event.preventDefault();
         }
     });
-}
+});
