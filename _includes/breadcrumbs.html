@@ -1,0 +1,23 @@
+<nav aria-label="Breadcrumb" class="breadcrumb-nav">
+    <ol>
+        <li>
+            <a href="{{ '/' | relative_url }}" class="pan-home"{% if page.url == '/' %} aria-current="page"{% endif %}>
+                <span>ホーム</span>
+            </a>
+        </li>
+        {% if page.collection == 'portfolio' %}
+        <li>
+            <a href="{{ '/portfolio/' | relative_url }}" class="pan-folder">
+                <span>Portfolio</span>
+            </a>
+        </li>
+        {% endif %}
+        {% if page.url != '/' %}
+        <li>
+            <span class="pan-{{ page.breadcrumb_icon | default: 'paper' }}" aria-current="page">
+                <span>{{ page.breadcrumb_label | default: page.title }}</span>
+            </span>
+        </li>
+        {% endif %}
+    </ol>
+</nav>

@@ -4,6 +4,8 @@
 {% assign og_prefix = "og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# article: http://ogp.me/ns/article#" %}
 {% assign og_type = "article" %}
 {% endunless %}
+{% assign full_title = site.title %}
+{% if page.title %}{% assign full_title = site.title | append: " | " | append: page.title %}{% endif %}
 <!DOCTYPE html>
 <html lang="ja" prefix="{{ og_prefix }}">
 
@@ -11,7 +13,7 @@
     <!-- メタ情報・基本設定 -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ page.title | default: site.title }}</title>
+    <title>{{ full_title }}</title>
     <meta name="format-detection" content="telephone=no">
     <meta name="referrer" content="no-referrer-when-downgrade">
     {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
@@ -37,25 +39,25 @@
     {% endfor %}
 
     <!-- 外部フォント・アイコン（非同期読み込み） -->
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Michroma&family=Oswald:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" rel="stylesheet" media="print" onload="this.media='all'">
+    {% for font_url in site.fonts %}
+    <link href="{{ font_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+    {% endfor %}
 
     <noscript>
-        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap" rel="stylesheet">
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Michroma&family=Oswald:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
-        <link href="https://use.fontawesome.com/releases/v7.2.0/css/all.css" rel="stylesheet">
+        {% for font_url in site.fonts %}
+        <link href="{{ font_url }}" rel="stylesheet">
+        {% endfor %}
     </noscript>
 
     <!-- OGP / Twitter Card -->
     <meta name="description" content="{{ page.description | default: site.description }}">
-    <meta property="og:title" content="{{ page.title | default: site.title }}">
+    <meta property="og:title" content="{{ full_title }}">
     <meta property="og:type" content="{{ og_type }}">
     <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
     <meta property="og:description" content="{{ page.description | default: site.description }}">
     <meta property="og:site_name" content="{{ site.title }}">
     <meta property="og:locale" content="ja_JP">
-    <meta property="og:email" content="nisigma.200@gmail.com">
+    <meta property="og:email" content="{{ site.author.email }}">
     {% if page.og_image %}
     <meta property="og:image" content="{{ page.og_image | absolute_url }}">
     {% else %}
@@ -64,41 +66,37 @@
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:description" content="{{ page.description | default: site.description }}">
-    <meta name="twitter:site" content="@Nisigma_200">
-    <meta name="twitter:creator" content="@Nisigma_200">
+    <meta name="twitter:site" content="@{{ site.author.x_username }}">
+    <meta name="twitter:creator" content="@{{ site.author.x_username }}">
 
     <!-- 構造化データ & サーチコンソール設定 -->
-    <meta name="msvalidate.01" content="A9BE9BEB8C6C4E1E2D92625111103CF1">
+    <meta name="msvalidate.01" content="{{ site.verification.bing }}">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Person",
-        "name": "西隈",
-        "alternateName": "楓石",
-        "url": "https://nisigma200.github.io/",
-        "jobTitle": "Software Engineer and Calligrapher (システムエンジニア・書家)",
-        "sameAs": [
-            "https://x.com/Nisigma_200",
-            "https://github.com/Nisigma200",
-            "https://qiita.com/nisigma"
-        ]
+        "name": {{ site.author.name | jsonify }},
+        "alternateName": {{ site.author.alternate_name | jsonify }},
+        "url": {{ site.url | append: "/" | jsonify }},
+        "jobTitle": {{ site.author.job_title | jsonify }},
+        "sameAs": {{ site.author.same_as | jsonify }}
     }
     </script>
 
     <!-- アナリティクス / 計測スクリプト -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-68E3KJBX33"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga_id }}"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
         gtag('js', new Date());
-        gtag('config', 'G-68E3KJBX33');
+        gtag('config', '{{ site.analytics.ga_id }}');
     </script>
     <script type="text/javascript">
         (function (c, l, a, r, i, t, y) {
             c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
             t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-        })(window, document, "clarity", "script", "x85ci22dsk");
+        })(window, document, "clarity", "script", "{{ site.analytics.clarity_id }}");
     </script>
 </head>
 
@@ -128,7 +126,7 @@
 
                         <div class="nav-drawer">
                             <div class="left-search">
-                                <script async src="https://cse.google.com/cse.js?cx=b636ccbd39f214f4a"></script>
+                                {% unless page.url == '/search/' %}<script async src="https://cse.google.com/cse.js?cx={{ site.search.cse_id }}"></script>{% endunless %}
                                 <div class="gcse-searchbox-only"></div>
                             </div>
                             <div class="center">
@@ -144,35 +142,7 @@
                     </div>
 
                     <div class="metadata">
-                        {% if page.breadcrumbs %}
-                        <nav aria-label="Breadcrumb" class="breadcrumb-nav">
-                            <ol>
-                                {% for item in page.breadcrumbs %}
-                                <li>
-                                    {% assign icon_class = "" %}
-                                    {% case item.icon %}
-                                    {% when "home" %}{% assign icon_class = "pan-home" %}
-                                    {% when "folder" %}{% assign icon_class = "pan-folder" %}
-                                    {% when "paper" %}{% assign icon_class = "pan-paper" %}
-                                    {% when "search" %}{% assign icon_class = "pan-search" %}
-                                    {% when "404" %}{% assign icon_class = "pan-404" %}
-                                    {% when "sitemap" %}{% assign icon_class = "pan-sitemap" %}
-                                    {% endcase %}
-
-                                    {% if item.url %}
-                                    <a href="{{ item.url | relative_url }}" class="{{ icon_class }}">
-                                        <span>{{ item.name }}</span>
-                                    </a>
-                                    {% else %}
-                                    <span class="{{ icon_class }}">
-                                        <span>{{ item.name }}</span>
-                                    </span>
-                                    {% endif %}
-                                </li>
-                                {% endfor %}
-                            </ol>
-                        </nav>
-                        {% endif %}
+                        {% include breadcrumbs.html %}
                         <div class="date">
                             <time class="create-day" datetime="{{ page.create-date}}">
                                 {{ page.create-date | date: "%Y.%m.%d" }}

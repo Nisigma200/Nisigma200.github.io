@@ -2,7 +2,7 @@
 layout: default
 ---
 
-<h1>{{ page.title | replace: '西隈サイト | ', '' }}</h1>
+<h1>{{ page.title }}</h1>
 
 {% assign valid_logos = 'c-sharp,c-plus,html,css,js,java,python,svg,minecraft' | split: ',' %}
 
@@ -79,7 +79,7 @@ layout: default
             </div>
             {% endif %}
             <div class="related-article-info">
-                <p> {{ post.title | replace: '西隈サイト | ', '' | escape }} </p>
+                <p> {{ post.title | escape }} </p>
                 {% if post.excerpt %}
                 <p> {{ post.excerpt | strip_html | strip_newlines | truncate: 100 }} </p>
                 {% elsif post.description %}
