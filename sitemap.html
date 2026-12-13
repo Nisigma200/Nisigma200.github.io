@@ -4,7 +4,8 @@ title: 西隈サイト | サイトマップ
 description: "西隈（ニシグマ）のサイトマップです。"
 create-date: 2026-09-12
 update-date: 2026-09-12
-css_path: css/sitemap.css
+css_path:
+- css/sitemap.css
 breadcrumbs:
 - { name: "ホーム", url: "/", icon: "home" }
 - { name: "サイトマップ", url: null, icon: "sitemap" }
@@ -29,7 +30,7 @@ breadcrumbs:
     </li>
     {% assign sorted_pages = site.pages | sort: "create-date" | reverse %}
     {% for node in sorted_pages %}
-    {% if node.title and node.url != "/" and node.url != "/sitemap.html" and node.url != "/404.html" %}
+    {% if node.title and node.url != "/" and node.url != "/sitemap/" and node.url != "/404.html" %}
     {% unless node.url contains "search" %}
     <li>
         <a class="a" rel="noopener" href="{{ node.url | relative_url }}">{{ node.title | replace: '西隈サイト | ', '' }}</a>
