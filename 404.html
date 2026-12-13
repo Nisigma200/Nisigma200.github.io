@@ -2,22 +2,20 @@
 layout: default
 title: 西隈サイト | 404エラー
 description: "お探しのページが見つからない場合の案内ページです。"
-css_path: css/404.css
+css_path:
+- css/404.css
 create-date: 2026-02-14
 update-date: 2026-02-14
 sitemap: false
+robots: "noindex, nofollow"
+refresh_seconds: 3
+refresh_url: "/"
 permalink: /404.html
 breadcrumbs:
 - { name: "ホーム", url: "/", icon: "home" }
 - { name: "404エラー", url: null, icon: "404" }
 ---
 
-
-<head>
-  <meta http-equiv="refresh" content="3;URL='{{ site.baseurl }}/'">
-  <!-- 404 ページ用の head 内に追加 -->
-  <meta name="robots" content="noindex, nofollow">
-</head>
 
 <div class="box">
   <div class="box11">

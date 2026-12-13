@@ -48,7 +48,7 @@ layout: default
 {% assign related_count = 0 %}
 
 <!-- 日付の新しい順（降順）に並び替えた配列を作成 -->
-{% assign sorted_portfolio = site.portfolio | sort: 'date' %}
+{% assign sorted_portfolio = site.portfolio | sort: 'create-date' | reverse %}
 
 {% for post in sorted_portfolio %}
 {% if post.url != page.url %}

@@ -14,6 +14,8 @@
     <title>{{ page.title | default: site.title }}</title>
     <meta name="format-detection" content="telephone=no">
     <meta name="referrer" content="no-referrer-when-downgrade">
+    {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
+    {% if page.refresh_url %}<meta http-equiv="refresh" content="{{ page.refresh_seconds | default: 3 }};URL='{{ page.refresh_url | relative_url }}'">{% endif %}
     <meta name="theme-color" content="#242424">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
@@ -25,20 +27,14 @@
     <!-- ファビコン設定 -->
     <link rel="icon" href="{{ site.baseurl }}/image/favicon/favicon.svg" type="image/svg+xml">
     <link rel="shortcut icon" href="{{ site.baseurl }}/image/favicon/favicon.ico">
-    <link rel="apple-touch-icon" href="{{ site.baseurl }}/image/favicon/apple-touch-icon-180x180.png">
+    <link rel="apple-touch-icon" href="{{ site.baseurl }}/image/favicon/apple-touch-icon-180x180-precomposed.png">
     <link rel="mask-icon" href="{{ site.baseurl }}/image/favicon/favicon.svg" color="#242424">
 
     <!-- CSS -->
     <link rel="stylesheet" href="{{ '/css/common.css' | relative_url }}">
-    {% if page.css_path %}
-    {% if page.css_path.first %}
     {% for path in page.css_path %}
     <link rel="stylesheet" href="{{ path | relative_url }}">
     {% endfor %}
-    {% else %}
-    <link rel="stylesheet" href="{{ page.css_path | relative_url }}">
-    {% endif %}
-    {% endif %}
 
     <!-- 外部フォント・アイコン（非同期読み込み） -->
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -54,7 +50,7 @@
     <!-- OGP / Twitter Card -->
     <meta name="description" content="{{ page.description | default: site.description }}">
     <meta property="og:title" content="{{ page.title | default: site.title }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{{ og_type }}">
     <meta property="og:url" content="{{ page.url | replace:'index.html','' | absolute_url }}">
     <meta property="og:description" content="{{ page.description | default: site.description }}">
     <meta property="og:site_name" content="{{ site.title }}">
