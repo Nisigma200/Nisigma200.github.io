@@ -118,36 +118,54 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 絞り込み・並び替えでカードが詰まるときの移動を滑らかにする（FLIPアニメーション）
-    // CSS transitionではなくWeb Animations APIで動かす。
-    // transition方式は、カード側のtransition・transition-delay・hoverのtransformや
+    // 絞り込み・並び替えのカードアニメーション。
+    // CSS transitionではなくWeb Animations APIで動かす。transition方式は、
+    // カード側のtransition・transition-delay・hoverのtransformや
     // 「視差効果を減らす」設定の影響を受けて動かない場合があるため。
-    let flipAnimations = [];
+    // 動きは3種類:
+    //   消えるカード   … その場でフェードアウトしてからレイアウトから外す
+    //   残るカード     … FLIPで移動前位置から本来の位置へ滑らかに移動
+    //   現れるカード   … フェード＋下からのスライドイン（少しずつ遅らせる）
+    // アニメーション中は .is-filtering でカード側CSS transitionを止め、
+    // 幅・マージンのtransitionによるレイアウトの跳ねを防ぐ。
+    const LEAVE_MS = 240;
+    const MOVE_MS = 600;
+    const ENTER_MS = 550;
+    const ENTER_STAGGER_MS = 70;
+    const EASE_OUT = "cubic-bezier(.22, .61, .36, 1)";
 
-    const cancelFlipAnimations = () => {
-        flipAnimations.forEach((animation) => animation.cancel());
-        flipAnimations = [];
+    let cardAnimations = [];
+    let filterTimer = null;
+    let filterGeneration = 0;
+
+    const cancelCardAnimations = () => {
+        if (filterTimer !== null) {
+            clearTimeout(filterTimer);
+            filterTimer = null;
+        }
+        cardAnimations.forEach((animation) => animation.cancel());
+        cardAnimations = [];
         cards.forEach((card) => {
             card.style.zIndex = "";
         });
     };
 
-    function updateDisplay(animate = true) {
-        // 前回のアニメーション途中なら打ち切り、現在のレイアウト位置を移動前として測る
-        if (animate) {
-            cancelFlipAnimations();
-        }
-        const firstRects = animate
-            ? new Map(cards
-                .filter((card) => !card.classList.contains("is-hidden"))
-                .map((card) => [card, card.getBoundingClientRect()]))
-            : null;
+    const isTargetVisible = (card) => {
+        const { categories, tags } = cardData.get(card);
+        const matchFilter = currentFilter === "all" || categories.includes(currentFilter);
+        const matchTag = currentTag === "" || tags.includes(currentTag);
+        return matchFilter && matchTag;
+    };
+
+    // クラス切り替えと並び替えを反映し、残るカードの移動と現れるカードの
+    // 登場をアニメーションする。stayingRects は切り替え前の残るカードの位置。
+    const applyDisplay = (animate, stayingRects, generation) => {
+        const enteringCards = animate
+            ? cards.filter((card) => card.classList.contains("is-hidden") && isTargetVisible(card))
+            : [];
 
         cards.forEach((card) => {
-            const { categories, tags } = cardData.get(card);
-            const matchFilter = currentFilter === "all" || categories.includes(currentFilter);
-            const matchTag = currentTag === "" || tags.includes(currentTag);
-            const visible = matchFilter && matchTag;
+            const visible = isTargetVisible(card);
             card.classList.toggle("is-hidden", !visible);
             card.classList.toggle("is-visible", visible);
         });
@@ -161,45 +179,124 @@ document.addEventListener("DOMContentLoaded", () => {
         });
         visibleCards.forEach((card) => cardGrid.appendChild(card));
 
-        if (firstRects) {
-            // 移動前後とも表示されているカードだけ、位置の差分をtransformで戻してからアニメーションする
-            const movingCards = [];
-            visibleCards.forEach((card) => {
-                const first = firstRects.get(card);
-                if (!first) {
-                    return;
-                }
-                const last = card.getBoundingClientRect();
-                const dx = first.left - last.left;
-                const dy = first.top - last.top;
-                if (dx !== 0 || dy !== 0) {
-                    movingCards.push({ card, dx, dy });
-                }
-            });
+        updateURLParams();
 
-            // 移動前の位置から本来の位置へアニメーションする
-            movingCards.forEach(({ card, dx, dy }) => {
-                card.style.zIndex = "1";
-                const animation = card.animate(
-                    [
-                        { transform: `translate(${dx}px, ${dy}px)` },
-                        { transform: "translateY(0) scale(1)" },
-                    ],
-                    {
-                        duration: 600,
-                        easing: "cubic-bezier(.22, .61, .36, 1)",
-                    }
-                );
-                flipAnimations.push(animation);
-                animation.finished
-                    .catch(() => {})
-                    .finally(() => {
-                        card.style.zIndex = "";
-                    });
-            });
+        if (!animate) {
+            cardGrid.classList.remove("is-filtering");
+            return;
         }
 
-        updateURLParams();
+        // 残るカード: 移動前の位置から本来の位置へ
+        visibleCards.forEach((card) => {
+            const first = stayingRects.get(card);
+            if (!first) {
+                return;
+            }
+            const last = card.getBoundingClientRect();
+            const dx = first.left - last.left;
+            const dy = first.top - last.top;
+            if (dx === 0 && dy === 0) {
+                return;
+            }
+            card.style.zIndex = "1";
+            const animation = card.animate(
+                [
+                    { transform: `translate(${dx}px, ${dy}px)` },
+                    { transform: "translateY(0) scale(1)" },
+                ],
+                { duration: MOVE_MS, easing: EASE_OUT }
+            );
+            cardAnimations.push(animation);
+            animation.finished
+                .catch(() => {})
+                .finally(() => {
+                    card.style.zIndex = "";
+                });
+        });
+
+        // 現れるカード: フェード＋スライドインを少しずつ遅らせて
+        enteringCards.forEach((card, index) => {
+            const animation = card.animate(
+                [
+                    { opacity: 0, transform: "translateY(28px) scale(.97)", filter: "blur(6px)" },
+                    { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
+                ],
+                {
+                    duration: ENTER_MS,
+                    delay: index * ENTER_STAGGER_MS,
+                    easing: EASE_OUT,
+                    fill: "backwards",
+                }
+            );
+            cardAnimations.push(animation);
+        });
+
+        // 全アニメーション終了後にカード側CSS transitionを戻す
+        const totalMs = Math.max(
+            MOVE_MS,
+            ENTER_MS + Math.max(0, enteringCards.length - 1) * ENTER_STAGGER_MS
+        );
+        filterTimer = setTimeout(() => {
+            if (generation === filterGeneration) {
+                // fill:forwards の退場アニメーションが残ると、次に現れたときに
+                // opacity:0 が再適用されてしまうため、ここで全て打ち切る
+                cardAnimations.forEach((animation) => animation.cancel());
+                cardAnimations = [];
+                cardGrid.classList.remove("is-filtering");
+            }
+        }, totalMs + 50);
+    };
+
+    function updateDisplay(animate = true) {
+        const generation = ++filterGeneration;
+        // 前回のアニメーション途中なら打ち切る（レイアウトは現在のDOMのまま）
+        cancelCardAnimations();
+
+        if (!animate) {
+            applyDisplay(false, new Map(), generation);
+            return;
+        }
+
+        cardGrid.classList.add("is-filtering");
+
+        const leavingCards = cards.filter(
+            (card) => !card.classList.contains("is-hidden") && !isTargetVisible(card)
+        );
+        const stayingRects = new Map(
+            cards
+                .filter((card) => !card.classList.contains("is-hidden") && isTargetVisible(card))
+                .map((card) => [card, card.getBoundingClientRect()])
+        );
+
+        if (leavingCards.length === 0) {
+            applyDisplay(true, stayingRects, generation);
+            return;
+        }
+
+        // 消えるカードをその場でフェードアウトさせてからレイアウトを詰める。
+        // 先にレイアウトから外すと、残るカードが一瞬で移動してしまう。
+        leavingCards.forEach((card) => {
+            const animation = card.animate(
+                [
+                    { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
+                    { opacity: 0, transform: "translateY(16px) scale(.96)", filter: "blur(6px)" },
+                ],
+                { duration: LEAVE_MS, easing: "ease-in", fill: "forwards" }
+            );
+            cardAnimations.push(animation);
+        });
+
+        filterTimer = setTimeout(() => {
+            if (generation === filterGeneration) {
+                // 退場中にスクロールしていた場合に備え、残るカードの位置を測り直す
+                const rects = new Map(
+                    cards
+                        .filter((card) => !card.classList.contains("is-hidden") && isTargetVisible(card))
+                        .map((card) => [card, card.getBoundingClientRect()])
+                );
+                applyDisplay(true, rects, generation);
+            }
+        }, LEAVE_MS + 10);
     }
 
     filterButtons.forEach((btn) => {
