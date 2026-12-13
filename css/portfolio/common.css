@@ -264,10 +264,12 @@ div.meta-container .tag-label.clickable-tag:hover {
 }
 
 /* セクションタイトル */
-.related-articles>p {
+.related-articles>.related-articles-title {
     margin: 0;
     padding: 0 0 12px;
+    border-left: none;
     border-bottom: 1px solid #e5e5e5;
+    background: none;
     font-size: 1rem;
     font-weight: bold;
     line-height: 1.5;

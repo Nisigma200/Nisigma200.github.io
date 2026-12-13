@@ -4,41 +4,13 @@ layout: default
 
 <h1>{{ page.title }}</h1>
 
-{% assign valid_logos = 'c-sharp,c-plus,html,css,js,java,python,svg,minecraft' | split: ',' %}
-
 <div class="meta-container">
-
     {% if page.categories.size > 0 %}
-    <div class="card-filters">
-        <span class="title-tag AweSomeFont-Free">
-            <span class="fa-solid fa-folder"></span>
-        </span>
-
-        {% for category in page.categories %}
-        {% assign category_slug = category | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
-
-        <a href="/portfolio/?category={{ category | url_encode }}" class="filter-label clickable-tag{% if valid_logos contains category_slug %} inline-logo {{ category_slug }}{% endif %}" data-tag="{{ category }}">{{ category }}</a>
-
-        {% endfor %}
-    </div>
+    {% include tag-list.html items=page.categories kind="category" link=true icon="fa-folder" %}
     {% endif %}
-
-
     {% if page.tags.size > 0 %}
-    <div class="card-tags">
-        <span class="title-tag AweSomeFont-Free">
-            <span class="fa-solid fa-tag"></span>
-        </span>
-
-        {% for tag in page.tags %}
-        {% assign tag_slug = tag | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
-
-        <a href="/portfolio/?tag={{ tag | url_encode }}" class="tag-label clickable-tag{% if valid_logos contains tag_slug %} inline-logo {{ tag_slug }}{% endif %}" data-tag="{{ tag }}">{{ tag }}</a>
-
-        {% endfor %}
-    </div>
+    {% include tag-list.html items=page.tags kind="tag" link=true icon="fa-tag" %}
     {% endif %}
-
 </div>
 
 {{ content }}
@@ -46,36 +18,26 @@ layout: default
 <!-- 同じカテゴリの記事 -->
 {% if page.categories.size > 0 %}
 {% assign related_count = 0 %}
-
-<!-- 日付の新しい順（降順）に並び替えた配列を作成 -->
 {% assign sorted_portfolio = site.portfolio | sort: 'create-date' | reverse %}
-
 {% for post in sorted_portfolio %}
 {% if post.url != page.url %}
 {% assign is_related = false %}
-
 {% for category in page.categories %}
 {% if post.categories contains category %}
 {% assign is_related = true %}
 {% endif %}
 {% endfor %}
-
-{% if is_related and related_count < 5 %} {% if related_count==0 %} <section class="related-articles">
-    <p>おすすめ記事</p>
+{% if is_related and related_count < 5 %}
+{% if related_count == 0 %}
+<section class="related-articles">
+    <h2 class="related-articles-title">おすすめ記事</h2>
     <div class="related-articles-list">
-        {% endif %}
+{% endif %}
         <a href="{{ post.url | relative_url }}" class="related-article-card">
             {% if post.thumbnail %}
             <div class="related-article-thumbnail">
-                <!-- 拡張子（.jpg, .jpeg, .png）を .webp に変換したパスを作成 -->
-                {% assign webp_thumbnail = post.thumbnail | replace: '.jpg', '.webp' | replace: '.jpeg', '.webp' | replace: '.png', '.webp' %}
-
-                <picture class="related-article-picture">
-                    <!-- WebP画像が存在する場合に表示 -->
-                    <source srcset="{{ webp_thumbnail | relative_url }}" type="image/webp">
-                    <!-- WebP非対応ブラウザや画像がない場合のフォールバック表示 -->
-                    <img src="{{ post.thumbnail | relative_url }}" alt="{{ post.title | escape }}" loading="lazy" class="related-article-img">
-                </picture>
+                {% capture thumb_alt %}{{ post.title | escape }}{% endcapture %}
+                {% include picture.html src=post.thumbnail alt=thumb_alt class="related-article-img" picture_class="related-article-picture" loading="lazy" %}
             </div>
             {% endif %}
             <div class="related-article-info">
@@ -87,14 +49,12 @@ layout: default
                 {% endif %}
             </div>
         </a>
-        {% assign related_count = related_count | plus: 1 %}
-        {% endif %}
-        {% endif %}
-        {% endfor %}
-        {% if related_count > 0 %}
+{% assign related_count = related_count | plus: 1 %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% if related_count > 0 %}
     </div>
-    <!-- 各カテゴリの記事一覧を見るボタン -->
-    {% if page.categories.size > 0 %}
     <div class="related-articles-more-container">
         {% for category in page.categories %}
         <a href="/portfolio/?category={{ category | url_encode }}" class="related-articles-more">
@@ -102,7 +62,6 @@ layout: default
         </a>
         {% endfor %}
     </div>
-    {% endif %}
-    </section>
-    {% endif %}
-    {% endif %}
+</section>
+{% endif %}
+{% endif %}

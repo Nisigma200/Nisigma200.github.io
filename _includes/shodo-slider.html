@@ -1,0 +1,13 @@
+{% comment %} 書道作品と釈文の比較スライダー。include.dir: 画像フォルダー名（例: 65-shogei） {% endcomment %}
+{% capture base_src %}/image/portfolio/{{ include.dir }}/pic_001.jpg{% endcapture %}
+{% capture overlay_src %}/image/portfolio/{{ include.dir }}/pic_001_reason.svg{% endcapture %}
+<div class="img-frame">
+    <div class="shodo-slider-container" style="--position: 50%;">
+        {% include picture.html src=base_src alt="作品" class="shodo-slider-img" picture_class="shodo-base-picture" %}
+        {% include picture.html src=overlay_src alt="作品の釈文" class="shodo-slider-img" picture_class="shodo-overlay-picture" %}
+        <div class="shodo-slider-line"></div>
+        <div class="shodo-slider-handle"></div>
+        <input type="range" min="0" max="100" value="50" class="shodo-slider-range" id="shodoSliderRange" aria-label="作品と釈文の比較スライダー">
+    </div>
+    <p>作品</p>
+</div>
