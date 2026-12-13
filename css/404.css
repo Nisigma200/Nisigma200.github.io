@@ -1,5 +1,3 @@
-@import "https://nisigma200.github.io/nisigma200/css/common.css";
-
 .box {
   margin: 100px 0;
 }
@@ -14,8 +12,7 @@
 
 .box11 {
   padding: 0.5em 1em;
-  margin: 2em 0;
-  background: white;
+  background: var(--color-white);
   border-top: solid 5px var(--color-main);
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
   width: 90%;

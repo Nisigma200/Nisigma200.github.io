@@ -35,7 +35,6 @@
 
 .filter-btn {
     padding: 6px 16px;
-    box-sizing: border-box;
     border: 1px solid var(--color-main);
     background-color: transparent;
     color: var(--color-text);
@@ -56,15 +55,15 @@
 
 #filter-buttons .filter-btn.active {
     background-color: var(--color-main) !important;
-    color: #fff !important;
+    color: var(--color-white) !important;
     border-color: var(--color-main) !important;
     font-weight: bold !important;
 }
 
 /* --- タグボタン（ダイアログ起動） --- */
-.tag-btn {
+.tag-btn,
+.sort-btn {
     padding: 6px 16px;
-    box-sizing: border-box;
     border: 1px solid var(--color-main);
     background-color: transparent;
     color: var(--color-text);
@@ -84,36 +83,16 @@
     display: inline-block;
 }
 
-.tag-btn:hover {
+.tag-btn:hover,
+.sort-btn:hover {
     background-color: #ebe8e8;
 }
 
 /* --- ソートボタン --- */
-.sort-btn {
-    padding: 6px 16px;
-    box-sizing: border-box;
-    border: 1px solid var(--color-main);
-    background-color: transparent;
-    color: var(--color-text);
-    cursor: pointer;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    line-height: 1.5;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
 .sort-btn::before {
     content: "\f362";
     display: inline-block;
     transform: rotate(90deg);
-}
-
-.sort-btn:hover {
-    background-color: #ebe8e8;
 }
 
 /* ボタン内のテキストラベルのみ通常フォントに戻す */
@@ -134,7 +113,7 @@
     border: 1px solid #ddd;
     border-radius: 6px;
     padding: 8px;
-    background: #fff;
+    background: var(--color-white);
     width: 160px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     z-index: 1000;
@@ -188,7 +167,7 @@
 .sort-option-btn.active,
 .tag-option-btn.active {
     background: var(--color-main);
-    color: #fff;
+    color: var(--color-white);
     font-weight: bold;
 }
 
@@ -213,8 +192,7 @@
     margin: 0 7.5px 15px 7.5px;
     border: 1px solid rgba(0, 0, 0, 0.08);
     border-radius: 10px;
-    background: #fff;
-    box-sizing: border-box;
+    background: var(--color-white);
     overflow: hidden;
     counter-increment: card-number;
     opacity: 1;
@@ -350,7 +328,7 @@
 
 .card-date::before {
     content: '\e8b5';
-    font-family: 'Material Icons Sharp';
+    font-family: var(--font-icon);
     display: inline-block;
     margin-right: 0.3125rem;
     line-height: 1;
@@ -378,7 +356,8 @@
     color: var(--color-thin);
 }
 
-.filter-label {
+.filter-label,
+.tag-label {
     display: inline-block;
     background-color: #f3f3f3;
     color: var(--color-thin);
@@ -392,16 +371,6 @@
     content: "\f121";
     margin-right: 5px;
     color: var(--color-thin);
-}
-
-.tag-label {
-    display: inline-block;
-    background-color: #f3f3f3;
-    color: var(--color-thin);
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    margin-bottom: 8px;
 }
 
 /* ↓ 文中ロゴ ↓ */
@@ -423,7 +392,7 @@
 
 .clickable-tag:hover {
     background-color: var(--color-main);
-    color: #fff;
+    color: var(--color-white);
 }
 
 /* --- モバイル対応 --- */
@@ -445,30 +414,5 @@
     .card-blog-a.is-hidden {
         max-height: 0 !important;
         transition: opacity 0.4s ease, max-height 0s 0.4s;
-    }
-}
-
-/* --- モバイル対応 --- */
-@media (max-width: 900px) {
-    .card-blog-a {
-        width: calc(50% - 15px);
-    }
-}
-
-@media (max-width: 600px) {
-    .card-blog-a {
-        flex: 0 0 100%;
-        width: 100%;
-        margin-left: 0;
-        margin-right: 0;
-    }
-
-    .card-blog-a.is-hidden {
-        max-height: 0 !important;
-        transition: opacity 0.4s ease, max-height 0s 0.4s;
-    }
-
-    .card-blog-a {
-        height: auto;
     }
 }

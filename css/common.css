@@ -6,6 +6,9 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 1rem;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 :root {
@@ -13,6 +16,8 @@ html {
   --color-second: #d9d9d9;
   --color-text: #333333;
   --color-hover: #757575;
+  --color-white: #fff;
+  --color-ink: #111111;
 
   --color-logo-twitter: #000000;
   /*--color-logo-twitter: #1da1f3;*/
@@ -38,31 +43,15 @@ html {
   --color-error-icon: #F36060;
   --color-error-background: #FFF2F0;
   --color-error-border: var(--color-error-icon);
-  --color-chat-operator-background: #EDF1EE;
-  --color-chat-user-background: #ABE0FF;
   --color-blockquote-icon: #585858;
   --color-blockquote-background: #F3F3F3;
   --color-blockquote-border: #C4C4C4;
 
   --main-font-family: 'Roboto', 'Noto Sans JP', sans-serif;
-  --header-height: 4.0625rem;
-  /* 65px */
-  --metadata-height: 2.25rem;
-  /* breadcrumb/date row height */
-  --footer-height: 6.4375rem;
-  /* match reference's footer spacing */
+  --font-icon: 'Material Icons Sharp';
 
   --trans-time: 0.3s;
   --trans-ease: ease-in-out;
-  --trans-var: var(--trans-time);
-}
-
-html {
-  font-size: 1rem;
-
-  overflow-x: hidden;
-  -webkit-text-size-adjust: 100%;
-  -webkit-overflow-scrolling: touch;
 }
 
 p,
@@ -153,9 +142,8 @@ body {
 #child1 {
   width: 100%;
   max-width: 900px;
-  background-color: #FFFFFF;
+  background-color: var(--color-white);
   padding: 0 15px;
-  min-height: calc(100svh - 65px - 103px);
   padding-bottom: 30px;
   min-height: 100vh;
 }
@@ -244,7 +232,6 @@ body {
   border: 2px solid var(--color-main);
   border-radius: 3px;
   width: 100%;
-  box-sizing: border-box;
 }
 
 #toc div {
@@ -254,7 +241,7 @@ body {
   margin: 0;
   padding: 10px 0;
   background-color: var(--color-main);
-  color: #fff;
+  color: var(--color-white);
   font-weight: 600;
   font-size: 1.1em;
 }
@@ -271,7 +258,7 @@ body {
   margin-left: 7px;
   font-weight: 500;
   font-size: .7em;
-  color: #fff;
+  color: var(--color-white);
   content: "[開く]";
   cursor: pointer;
 }
@@ -316,7 +303,7 @@ body {
 }
 
 #toc a {
-  color: #333;
+  color: var(--color-text);
   text-decoration: none;
 }
 
@@ -353,10 +340,10 @@ body {
   /* スクロール非発生時は描画領域が固定され黒帯が隠れる設定 */
   background:
     /* 左側のマスク（白）と影（黒） */
-    linear-gradient(to right, white 15px, hsla(0, 0%, 100%, 0)),
+    linear-gradient(to right, var(--color-white) 15px, hsla(0, 0%, 100%, 0)),
     linear-gradient(to right, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0)),
     /* 右側のマスク（白）と影（黒） */
-    linear-gradient(to left, white 15px, hsla(0, 0%, 100%, 0)) 100% 0,
+    linear-gradient(to left, var(--color-white) 15px, hsla(0, 0%, 100%, 0)) 100% 0,
     linear-gradient(to left, rgba(0, 0, 0, 0.4), rgba(255, 255, 255, 0)) 100% 0;
 
   background-repeat: no-repeat;
@@ -396,7 +383,7 @@ a {
 .a_blank::after {
   content: "\e89e";
   color: var(--color-text);
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   font-size: 10px;
   padding: 0 3px;
   transition: var(--trans-time) var(--trans-ease);
@@ -453,7 +440,7 @@ a {
 #pdf a.btn-flat {
   overflow: hidden;
   padding: 3px;
-  color: #fff;
+  color: var(--color-white);
   border-radius: 0;
   background: #000;
 }
@@ -468,7 +455,7 @@ a {
 
 #pdf a.btn-flat span::before {
   content: "\f1c1";
-  color: #FFFFFF;
+  color: var(--color-white);
   font-family: "Font Awesome 7 Free";
   font-weight: 400;
   font-style: normal;
@@ -531,7 +518,7 @@ blockquote {
 blockquote::before {
   display: inline-block;
   position: absolute;
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   font-size: 20px;
   top: 50%;
   transform: translateY(-50%);
@@ -641,16 +628,16 @@ blockquote::after {
   position: absolute;
   text-align: center;
   vertical-align: middle;
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   top: -25px;
   left: 20px;
   padding: 0 10px 0 10px;
   content: '\e002';
   font-size: 20px;
-  color: #FFFFFF;
+  color: var(--color-white);
   background-color: var(--color-attention-icon);
   border-radius: 100%;
-  border: solid 3px #FFFFFF;
+  border: solid 3px var(--color-white);
 }
 
 /* ↑ 共通 ↑ */
@@ -723,7 +710,7 @@ blockquote::after {
   align-items: center;
   gap: 10px;
   background-color: var(--color-main);
-  color: #FFFFFF;
+  color: var(--color-white);
   padding: 10px 15px;
   border-radius: 10px;
   font-size: 1.1rem;
@@ -798,7 +785,7 @@ blockquote::after {
   display: inline-block;
   text-align: center;
   font-size: 28px;
-  color: white;
+  color: var(--color-white);
   border-radius: 10px;
   width: 50px;
   height: 50px;
@@ -977,7 +964,7 @@ blockquote::after {
 }
 
 .table-wrap table {
-  background: linear-gradient(to left, hsla(0, 0%, 100%, 0), white 15px) 0 0 / 50px 100%, linear-gradient(to right, hsla(0, 0%, 100%, 0), white 15px) right / 50px 100%;
+  background: linear-gradient(to left, hsla(0, 0%, 100%, 0), var(--color-white) 15px) 0 0 / 50px 100%, linear-gradient(to right, hsla(0, 0%, 100%, 0), var(--color-white) 15px) right / 50px 100%;
   background-repeat: no-repeat;
   background-attachment: local;
   border-collapse: collapse;
@@ -1024,7 +1011,7 @@ blockquote::after {
   border: 2px solid var(--color-main);
   transition: var(--trans-time);
   box-shadow: 5px 5px 0px 0px var(--color-main);
-  background-color: #FFFFFF;
+  background-color: var(--color-white);
   text-align: center;
   padding: 9px;
   margin: 10px;
@@ -1032,7 +1019,7 @@ blockquote::after {
 
 .normal_button:hover {
   box-shadow: 0 0 var(--color-main);
-  color: #fff;
+  color: var(--color-white);
   background-color: var(--color-main);
 }
 
@@ -1051,7 +1038,6 @@ header .contents {
   z-index: 1000;
   background-image: none;
   padding: 0 20px;
-  box-sizing: border-box;
 }
 
 .left {
@@ -1176,7 +1162,7 @@ header .contents {
 }
 
 .date time::before {
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   display: inline-block;
   margin-right: 0.3125rem;
 }
@@ -1228,7 +1214,7 @@ header .contents {
 
 .breadcrumb-nav li a:before,
 .breadcrumb-nav li span:before {
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   -webkit-font-smoothing: antialiased;
   color: var(--color-main);
   margin-right: 0.1875rem;
@@ -1282,7 +1268,7 @@ header .contents {
 }
 
 .breadcrumb-nav li:not(:last-child):after {
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   content: '\e409';
   font-size: 0.8125rem;
   padding: 0 0.2em;
@@ -1350,7 +1336,7 @@ header td.gsc-input {
 header .gsc-input-box {
   border: 1px solid var(--color-second) !important;
   border-radius: 20px !important;
-  background: #ffffff !important;
+  background: var(--color-white) !important;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
   transition: border-color var(--trans-time) var(--trans-ease), background-color var(--trans-time) var(--trans-ease) !important;
   overflow: hidden;
@@ -1362,7 +1348,7 @@ header .gsc-input-box {
 
 header .gsc-input-box-focus {
   border-color: #4a90e2 !important;
-  background: #ffffff !important;
+  background: var(--color-white) !important;
 }
 
 header table.gsc-input {
@@ -1798,7 +1784,7 @@ footer .copyright {
 
 #released::before,
 #updated::before {
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   display: inline-block;
   color: var(--color-hover);
   margin-right: 5px;
@@ -1845,7 +1831,7 @@ footer .copyright {
 
 .breadcrumb li:after {
   /* ▶を表示*/
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   content: '\e409';
   font-size: 12px;
   -webkit-font-smoothing: antialiased;
@@ -1864,7 +1850,7 @@ footer .copyright {
 }
 
 .breadcrumb li a:before {
-  font-family: 'Material Icons Sharp';
+  font-family: var(--font-icon);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   color: var(--color-main);
@@ -1992,7 +1978,7 @@ footer .copyright {
 }
 
 .acbox input:checked~label {
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid var(--color-second);
   color: var(--color-text);
 }
@@ -2023,8 +2009,8 @@ footer .copyright {
   width: 12px;
   height: 12px;
   margin-bottom: -6px;
-  border-top: solid 3px #fff;
-  border-right: solid 3px #fff;
+  border-top: solid 3px var(--color-white);
+  border-right: solid 3px var(--color-white);
   transform: rotate(-45deg);
 }
 
@@ -2043,7 +2029,7 @@ footer .copyright {
 
 @media (prefers-color-scheme: dark) {
   body {
-    background-color: #FFFFFF;
+    background-color: var(--color-white);
   }
 }
 
@@ -2055,4 +2041,29 @@ footer .copyright {
     font-size: 0.875rem !important;
     /* PCとモバイルでフォントサイズを分けるためモバイル側のサイズを指定 */
   }
+}
+
+/* 画像全画面表示（ライトボックス） */
+.lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.lightbox-overlay.is-open {
+  display: flex;
+}
+
+.lightbox-overlay-img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
 }

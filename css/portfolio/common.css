@@ -46,7 +46,6 @@ div.meta-container {
     border: 1px solid color-mix(in srgb, var(--color-main) 30%, transparent);
     border-radius: 8px;
     background-color: color-mix(in srgb, var(--color-main) 3%, transparent);
-    box-sizing: border-box;
 }
 
 /* =========================================================
@@ -73,7 +72,7 @@ div.meta-container .title-tag {
     font-size: 0.72rem;
     font-weight: 600;
     line-height: 1;
-    color: var(--text-color);
+    color: var(--color-text);
     opacity: 0.65;
     white-space: nowrap;
 }
@@ -104,13 +103,12 @@ div.meta-container .tag-label.clickable-tag {
     font-size: 0.74rem;
     font-weight: 400;
     line-height: 1.2;
-    color: var(--text-color);
+    color: var(--color-text);
     background-color: transparent;
-    border: 1px solid color-mix(in srgb, var(--text-color) 28%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-text) 28%, transparent);
     border-radius: 999px;
     opacity: 0.85;
     white-space: nowrap;
-    box-sizing: border-box;
     transition:
         color 0.2s ease,
         background-color 0.2s ease,
@@ -136,12 +134,6 @@ div.meta-container .tag-label.clickable-tag:hover {
    スマートフォン
    ========================================================= */
 @media (max-width: 600px) {
-
-    /*
-     * メタ情報全体
-     *
-     * 枠を画面内に収める。
-     */
     div.meta-container {
         display: flex;
         flex-direction: column;
@@ -155,138 +147,6 @@ div.meta-container .tag-label.clickable-tag:hover {
         border: 1px solid color-mix(in srgb, var(--color-main) 30%, transparent);
         border-radius: 8px;
         background-color: color-mix(in srgb, var(--color-main) 3%, transparent);
-        box-sizing: border-box;
-        overflow: hidden;
-    }
-
-    /* =====================================================
-       カテゴリ・タグの1行
-       ===================================================== */
-    div.meta-container .card-filters,
-    div.meta-container .card-tags {
-        display: flex;
-        align-items: center;
-        flex-wrap: nowrap;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        gap: 7px;
-        margin: 0;
-        box-sizing: border-box;
-    }
-
-    /* =====================================================
-       「カテゴリ」「タグ」の見出し
-       ===================================================== */
-    div.meta-container .title-tag {
-        display: inline-flex;
-        align-items: center;
-        flex: 0 0 58px;
-        width: 58px;
-        min-width: 58px;
-        margin: 0;
-        font-size: 0.7rem;
-        line-height: 1.4;
-        white-space: nowrap;
-    }
-
-    /* 見出しのアクセント */
-    div.meta-container .card-filters .title-tag::before,
-    div.meta-container .card-tags .title-tag::before {
-        width: 3px;
-        height: 12px;
-        margin-right: 6px;
-    }
-
-    /* =====================================================
-       チップのスクロール領域
-       ===================================================== */
-    /*
-     * カテゴリ・タグのチップだけを
-     * 横方向にスクロールさせる。
-     */
-    div.meta-container .card-filters,
-    div.meta-container .card-tags {
-        overflow-x: auto;
-        overflow-y: hidden;
-        /*
-         * iOS / Android のタッチスクロールを
-         * 滑らかにする。
-         */
-        -webkit-overflow-scrolling: touch;
-        /*
-         * 縦スクロール中に
-         * 横スクロールを誤って発生させにくくする。
-         */
-        touch-action: pan-x;
-        /*
-         * スクロール領域の右側に
-         * 少し余白を確保する。
-         */
-        padding-right: 4px;
-        /*
-         * スクロールバーを非表示。
-         */
-        scrollbar-width: none;
-        box-sizing: border-box;
-    }
-
-    /*
-     * Chrome / Safari / Edge
-     * スクロールバーを非表示
-     */
-    div.meta-container .card-filters::-webkit-scrollbar,
-    div.meta-container .card-tags::-webkit-scrollbar {
-        display: none;
-    }
-
-    /* =====================================================
-       スクロールするチップ
-       ===================================================== */
-    div.meta-container .filter-label.clickable-tag,
-    div.meta-container .tag-label.clickable-tag {
-        flex: 0 0 auto;
-        padding: 5px 10px;
-        font-size: 0.72rem;
-        white-space: nowrap;
-        box-sizing: border-box;
-    }
-
-    /* =====================================================
-       スクロール領域の最初・最後
-       ===================================================== */
-    /*
-     * 左端に少し余裕を持たせる。
-     */
-    div.meta-container .card-filters> :first-child,
-    div.meta-container .card-tags> :first-child {
-        margin-left: 1px;
-    }
-
-    /*
-     * 最後のチップの右側にも少し余白を作る。
-     */
-    div.meta-container .card-filters> :last-child,
-    div.meta-container .card-tags> :last-child {
-        margin-right: 4px;
-    }
-}
-
-@media (max-width: 600px) {
-    div.meta-container {
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        gap: 7px;
-        margin-bottom: 12px;
-        padding: 9px 10px;
-        border: 1px solid color-mix(in srgb, var(--color-main) 30%, transparent);
-        border-radius: 8px;
-        background-color: color-mix(in srgb, var(--color-main) 3%, transparent);
-        box-sizing: border-box;
         overflow: hidden;
     }
 
@@ -305,11 +165,11 @@ div.meta-container .tag-label.clickable-tag:hover {
         min-width: 0;
         gap: 6px;
         margin: 0;
-        box-sizing: border-box;
         overflow-x: auto;
         overflow-y: hidden;
         -webkit-overflow-scrolling: touch;
         touch-action: pan-x;
+        padding-right: 4px;
         scrollbar-width: none;
     }
 
@@ -365,7 +225,6 @@ div.meta-container .tag-label.clickable-tag:hover {
         font-size: 0.72rem;
         line-height: 1.2;
         white-space: nowrap;
-        box-sizing: border-box;
     }
 
     /*
@@ -374,6 +233,14 @@ div.meta-container .tag-label.clickable-tag:hover {
     div.meta-container .card-filters>.title-tag+.filter-label,
     div.meta-container .card-tags>.title-tag+.tag-label {
         margin-left: 0;
+    }
+
+    /*
+     * 左端に少し余裕を持たせる。
+     */
+    div.meta-container .card-filters> :first-child,
+    div.meta-container .card-tags> :first-child {
+        margin-left: 1px;
     }
 
     /*
@@ -429,7 +296,6 @@ div.meta-container .tag-label.clickable-tag:hover {
     min-width: 0;
     margin: 0;
     padding: 14px 0;
-    box-sizing: border-box;
     background: transparent;
     border: none;
     border-bottom: 1px solid #e5e5e5;
@@ -533,8 +399,7 @@ div.meta-container .tag-label.clickable-tag:hover {
     max-width: 320px;
     min-height: 48px;
     padding: 10px 20px;
-    box-sizing: border-box;
-    background: #fff;
+    background: var(--color-white);
     color: #222;
     border: 1px solid var(--color-main);
     border-radius: 8px;
@@ -551,7 +416,7 @@ div.meta-container .tag-label.clickable-tag:hover {
 /* ボタンホバー */
 .related-articles-more:hover {
     background: var(--color-main);
-    color: #fff;
+    color: var(--color-white);
 }
 
 /* ========================================
@@ -646,8 +511,7 @@ div.meta-container .tag-label.clickable-tag:hover {
     max-width: 320px;
     min-height: 48px;
     padding: 10px 20px;
-    box-sizing: border-box;
-    background-color: #fff;
+    background-color: var(--color-white);
     color: var(--color-text);
     border: 1px solid var(--color-main);
     border-radius: 9px;
@@ -665,7 +529,7 @@ div.meta-container .tag-label.clickable-tag:hover {
 /* ホバー */
 .related-articles-more:hover {
     background-color: var(--color-main);
-    color: #fff;
+    color: var(--color-white);
     border-color: var(--color-main);
 }
 
