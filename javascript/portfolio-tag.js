@@ -118,7 +118,34 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    function updateDisplay() {
+    // 絞り込み・並び替えでカードが詰まるときの移動を滑らかにする（FLIPアニメーション）
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let flipCleanupTimer = null;
+
+    const clearFlipStyles = () => {
+        if (flipCleanupTimer !== null) {
+            clearTimeout(flipCleanupTimer);
+            flipCleanupTimer = null;
+        }
+        cards.forEach((card) => {
+            card.style.transform = "";
+            card.style.transition = "";
+            card.style.zIndex = "";
+        });
+    };
+
+    function updateDisplay(animate = true) {
+        const shouldAnimate = animate && !prefersReducedMotion.matches;
+        // 前回のアニメーション途中なら打ち切り、現在のレイアウト位置を移動前として測る
+        if (shouldAnimate) {
+            clearFlipStyles();
+        }
+        const firstRects = shouldAnimate
+            ? new Map(cards
+                .filter((card) => !card.classList.contains("is-hidden"))
+                .map((card) => [card, card.getBoundingClientRect()]))
+            : null;
+
         cards.forEach((card) => {
             const { categories, tags } = cardData.get(card);
             const matchFilter = currentFilter === "all" || categories.includes(currentFilter);
@@ -136,6 +163,39 @@ document.addEventListener("DOMContentLoaded", () => {
             return currentSort === "asc" ? dateA - dateB : dateB - dateA;
         });
         visibleCards.forEach((card) => cardGrid.appendChild(card));
+
+        if (firstRects) {
+            // 移動前後とも表示されているカードだけ、位置の差分をtransformで戻してからアニメーションする
+            const movingCards = [];
+            visibleCards.forEach((card) => {
+                const first = firstRects.get(card);
+                if (!first) {
+                    return;
+                }
+                const last = card.getBoundingClientRect();
+                const dx = first.left - last.left;
+                const dy = first.top - last.top;
+                if (dx !== 0 || dy !== 0) {
+                    movingCards.push({ card, dx, dy });
+                }
+            });
+
+            movingCards.forEach(({ card, dx, dy }) => {
+                card.style.transition = "none";
+                card.style.transform = `translate(${dx}px, ${dy}px)`;
+                card.style.zIndex = "1";
+            });
+
+            if (movingCards.length > 0) {
+                // 戻した位置を確定させてから、本来の位置へtransitionで移動させる
+                void cardGrid.offsetWidth;
+                movingCards.forEach(({ card }) => {
+                    card.style.transition = "transform 0.45s cubic-bezier(.22, 1, .36, 1)";
+                    card.style.transform = "";
+                });
+                flipCleanupTimer = setTimeout(clearFlipStyles, 500);
+            }
+        }
 
         updateURLParams();
     }
@@ -201,5 +261,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    updateDisplay();
+    // 初期表示はアニメーションなしで反映する
+    updateDisplay(false);
 });
