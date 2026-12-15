@@ -446,6 +446,7 @@ a {
 }
 
 #pdf a.btn-flat span {
+  color: var(--color-white);
   position: absolute;
   width: 150px;
   top: 50%;
