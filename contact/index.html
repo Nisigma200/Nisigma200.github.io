@@ -9,6 +9,11 @@ update-date: 2026-12-15
 ---
 
 <h1>CONTACT</h1>
+<h2 class="normal-title">メールアドレス</h2>
+<a href="mailto:{{ site.author.email }}" class="a_blank" rel="noopener">
+  <span class="mail awesome-font-free2"></span>{{ site.author.email }}
+</a>
+
 <h2 class="normal-title">お問い合わせフォーム</h2>
 <form class="contact-form" id="contact-form" data-endpoint="{{ site.contact_form_endpoint }}" method="post">
   <div class="contact-field">
@@ -36,20 +41,22 @@ update-date: 2026-12-15
     <label for="contact-website">ウェブサイト</label>
     <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
   </div>
+  <p class="contact-note">送信内容は、お問い合わせへの返信のために使用します。FADサーバーと『おちてはじまり、おちておわる』については、下記の各お問い合わせ先からご連絡ください。</p>
   <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
   <button class="contact-submit" id="contact-submit" type="submit">送信する</button>
 </form>
-<p class="contact-note">送信内容は、お問い合わせへの返信のために使用します。<br>FADサーバーと『おちてはじまり、おちておわる』については、下記の各お問い合わせ先からご連絡ください。</p>
-
 <noscript>
   <p>フォームの送信にはJavaScriptが必要です。JavaScriptを有効にするか、上記のメールアドレスへご連絡ください。</p>
 </noscript>
 <script src="{{ '/javascript/contact-form.js' | relative_url }}" defer></script>
 
-<h2 class="normal-title"><a class="a_blank" target="_blank" rel="noopener" href="https://fadserver.github.io/FAD/">FADサーバー</a>についてのお問い合わせ</h2>
+<h2 class="normal-title"><a class="a_blank" target="_blank" rel="noopener"
+    href="https://fadserver.github.io/FAD/">FADサーバー</a>についてのお問い合わせ</h2>
 <a class="a_blank" target="_blank" rel="noopener" href="https://fadserver.github.io/FAD/contact/">お問い合わせ</a>
 
-<h2 class="normal-title">『<a class="a_blank" target="_blank" rel="noopener" href="https://ochitehajimari-ochiteowaru.github.io/">おちてはじまり、おちておわる</a>』についてのお問い合わせ
+<h2 class="normal-title">『<a class="a_blank" target="_blank" rel="noopener"
+    href="https://ochitehajimari-ochiteowaru.github.io/">おちてはじまり、おちておわる</a>』についてのお問い合わせ
 </h2>
-<a class="a_blank" target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLSesQJ8KSZpsmqwzS-uo4TAN7AaQ5MZN1jCUERwZKupkqrmj6A/viewform?usp=sharing">お問い合わせ
+<a class="a_blank" target="_blank" rel="noopener"
+  href="https://ochitehajimari-ochiteowaru.github.io/contact">お問い合わせ
 </a>
