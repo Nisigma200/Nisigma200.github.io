@@ -3,6 +3,9 @@ description: 西隈（ニシグマ）の個人サイト
 baseurl: ""
 url: "https://nisigma200.github.io"
 
+# お問い合わせフォームの送信先（GASウェブアプリの /exec URL）
+contact_form_endpoint: ""
+
 author:
     name: 西隈
     alternate_name: 楓石
@@ -50,5 +53,6 @@ exclude:
     - Gemfile.lock
     - node_modules
     - .github
+    - gas
 
 permalink: pretty
