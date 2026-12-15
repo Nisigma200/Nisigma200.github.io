@@ -5,7 +5,7 @@ description: "お問い合わせ先や各プロジェクトの連絡方法をま
 css_path:
 - css/contact/index.css
 create-date: 2026-02-15
-update-date: 2026-02-15
+update-date: 2026-12-15
 ---
 
 <h1>CONTACT</h1>
@@ -13,6 +13,43 @@ update-date: 2026-02-15
 <a href="mailto:{{ site.author.email }}" class="a_blank" rel="noopener">
   <span class="mail awesome-font-free2"></span>{{ site.author.email }}
 </a>
+
+<h2 class="normal-title">お問い合わせフォーム</h2>
+<form class="contact-form" id="contact-form" data-endpoint="{{ site.contact_form_endpoint }}" method="post">
+  <div class="contact-field">
+    <label for="contact-name">お名前 <span class="contact-required">必須</span></label>
+    <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+  </div>
+  <div class="contact-field">
+    <label for="contact-email">メールアドレス <span class="contact-required">必須</span></label>
+    <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+  </div>
+  <div class="contact-field">
+    <label for="contact-type">お問い合わせ種別 <span class="contact-required">必須</span></label>
+    <select id="contact-type" name="type" required>
+      <option value="">選択してください</option>
+      <option value="ご依頼について">ご依頼について</option>
+      <option value="サイトについて">サイトについて</option>
+      <option value="その他">その他</option>
+    </select>
+  </div>
+  <div class="contact-field">
+    <label for="contact-message">お問い合わせ内容 <span class="contact-required">必須</span></label>
+    <textarea id="contact-message" name="message" rows="8" maxlength="5000" required></textarea>
+  </div>
+  <div class="contact-honeypot" aria-hidden="true">
+    <label for="contact-website">ウェブサイト</label>
+    <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <p class="contact-note">送信内容は、お問い合わせへの返信のために使用します。FADサーバーと『おちてはじまり、おちておわる』については、下記の各お問い合わせ先からご連絡ください。</p>
+  <p class="contact-status" id="contact-status" role="status" aria-live="polite" hidden></p>
+  <button class="contact-submit" id="contact-submit" type="submit">送信する</button>
+</form>
+<noscript>
+  <p>フォームの送信にはJavaScriptが必要です。JavaScriptを有効にするか、上記のメールアドレスへご連絡ください。</p>
+</noscript>
+<script src="{{ '/javascript/contact-form.js' | relative_url }}" defer></script>
+
 <h2 class="normal-title"><a class="a_blank" target="_blank" rel="noopener"
     href="https://fadserver.github.io/FAD/">FADサーバー</a>についてのお問い合わせ</h2>
 <a class="a_blank" target="_blank" rel="noopener" href="https://fadserver.github.io/FAD/contact/">お問い合わせ</a>
