@@ -4,7 +4,7 @@ baseurl: ""
 url: "https://nisigma200.github.io"
 
 # お問い合わせフォームの送信先（GASウェブアプリの /exec URL）
-contact_form_endpoint: ""
+contact_form_endpoint: "https://script.google.com/macros/s/AKfycbz-0qPEwhCgSFg3oWKW3TFNgk0I8D8UaSmuGuzbhXUw8d77GyAAExybhAQ3xwSHW40O/exec"
 
 author:
     name: 西隈
