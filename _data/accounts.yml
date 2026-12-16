@@ -1,6 +1,7 @@
 # リンクページのアカウント一覧。description はHTML可（<br>等）。
 sections:
-- accounts:
+- title: 現在の活動
+  accounts:
   - logo_class: account-logo-twitter awesome-font-brands
     name: '@Nisigma_200'
     url: https://x.com/nisigma_200
@@ -15,11 +16,11 @@ sections:
   - logo_class: account-logo-github awesome-font-brands
     name: Nisigma200
     url: https://github.com/Nisigma200
-    description: GitHubアカウント
+    description: GitHubアカウント<br>制作物のコードを公開している
   - logo_class: account-logo-qiita
     name: '@nisigma'
     url: https://qiita.com/nisigma
-    description: Qiitaアカウント
+    description: Qiitaアカウント<br>技術記事を書いている
   - logo_class: account-logo-youtube awesome-font-brands
     name: 西隈
     url: https://www.youtube.com/channel/UCoOy_Fl2Xw-z3GYITcmHlew
@@ -41,9 +42,6 @@ sections:
 - title: その他のアカウント
   accordion: true
   subsections:
-  - heading: 動いてないけど管理はしてるアカウント
-    heading_class: normal-title
-    accounts: []
   - heading: 西隈のもう使ってないアカウント
     accounts:
     - logo_class: account-logo-twitter awesome-font-brands
