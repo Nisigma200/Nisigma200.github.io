@@ -13,6 +13,14 @@ layout: default
     {% endif %}
 </div>
 
+{% if page.role or page.tools or page.outcome %}
+<dl class="portfolio-summary">
+    {% if page.role %}<div><dt>担当</dt><dd>{{ page.role }}</dd></div>{% endif %}
+    {% if page.tools %}<div><dt>制作・使用</dt><dd>{{ page.tools }}</dd></div>{% endif %}
+    {% if page.outcome %}<div><dt>成果・公開先</dt><dd>{{ page.outcome }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+
 {{ content }}
 
 <!-- 同じカテゴリの記事 -->

@@ -561,3 +561,23 @@ div.meta-container .tag-label.clickable-tag:hover {
         transition: none;
     }
 }
+
+/* 記事冒頭の概要ボックス（担当・制作・使用・成果） */
+.portfolio-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px 20px;
+    margin: 0 0 24px;
+    padding: 16px 20px;
+    border: 1px solid #eaeaea;
+    border-radius: 8px;
+    background-color: var(--color-white);
+}
+.portfolio-summary dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    opacity: 0.65;
+    margin-bottom: 4px;
+}
+.portfolio-summary dd { margin: 0; line-height: 1.6; }

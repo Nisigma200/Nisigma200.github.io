@@ -6,7 +6,7 @@ css_path:
 - css/about.css
 - css/index.css
 create-date: 2026-02-14
-update-date: 2026-09-12
+update-date: 2026-12-16
 ---
 
 <h1>About Me</h1>
@@ -20,6 +20,45 @@ update-date: 2026-09-12
   古の時代、友人と共にMinecraftのミニゲーム用プラグインを開発したことをきっかけに、プログラミングの沼へと足を踏み入れる。以来、設計を組み立てて思い通りの挙動を組み上げる構築の面白さに魅せられ、コードを書き続けている。<br>
   その一方で書道家としても活動中。古典の臨書から条幅作品の制作、さらには自ら印を刻む篆刻まで幅広く手を広げ、線質や文字の配置、空間の美しさを模索している。
 </p>
+
+<h2>できること</h2>
+<section class="capabilities">
+  <a href="{{ '/portfolio/?category=dev' | relative_url }}" class="capability-card">
+    <h3>開発</h3>
+    <p>ゲームやプラグイン、Webサイトの制作。RPGツクールMZ向けのJavaScriptプラグイン開発や、公式サイトの構築・運用を行う。</p>
+    <span class="card-link">開発の制作物を見る</span>
+  </a>
+  <a href="{{ '/portfolio/?category=design' | relative_url }}" class="capability-card">
+    <h3>デザイン</h3>
+    <p>アイコンやロゴタイプの制作。書の線や記号の形を、媒体が変わっても崩れない形に落とし込む。</p>
+    <span class="card-link">デザインの制作物を見る</span>
+  </a>
+  <a href="{{ '/portfolio/?category=calligraphy' | relative_url }}" class="capability-card">
+    <h3>書道</h3>
+    <p>雅号「楓石」で書作を行う。古典の臨書から条幅作品、篆刻まで。文字素材の提供も行っている。</p>
+    <span class="card-link">書道の作品を見る</span>
+  </a>
+</section>
+
+<h2>代表作</h2>
+<section class="featured-works">
+  {% assign featured = site.portfolio | where: "featured", true | sort: "featured_order" %}
+  {% for post in featured %}
+  <a href="{{ post.url | relative_url }}" class="featured-card">
+    {% if post.thumbnail %}
+    <span class="featured-thumbnail">
+      {% capture thumb_alt %}{{ post.title | escape }} サムネイル{% endcapture %}
+      {% include picture.html src=post.thumbnail alt=thumb_alt class="featured-img" loading="lazy" %}
+    </span>
+    {% endif %}
+    <span class="featured-body">
+      <span class="featured-title">{{ post.title }}</span>
+      <span class="featured-excerpt">{{ post.excerpt | strip_html }}</span>
+      <span class="card-link">詳しく見る</span>
+    </span>
+  </a>
+  {% endfor %}
+</section>
 
 <h2>活動新着</h2>
 <section class="news">
@@ -49,6 +88,12 @@ update-date: 2026-09-12
       ポートフォリオ一覧を見る
     </a>
   </div>
+</section>
+
+<section class="contact-cta">
+  <h2>ご依頼・ご相談</h2>
+  <p>制作のご相談や、このサイトに関する連絡はお問い合わせフォームからどうぞ。内容を確認のうえ、返信します。</p>
+  <a href="{{ '/contact/' | relative_url }}" class="contact-cta-link">お問い合わせフォームへ</a>
 </section>
 
 <section class="nav-cards">
