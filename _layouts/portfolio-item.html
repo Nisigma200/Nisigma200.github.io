@@ -6,19 +6,15 @@ layout: default
 
 <div class="meta-container">
     {% if page.categories.size > 0 %}
-    {% include tag-list.html items=page.categories kind="category" link=true icon="fa-folder" %}
+    {% include tag-list.html items=page.categories kind="category" link=true %}
     {% endif %}
     {% if page.tags.size > 0 %}
-    {% include tag-list.html items=page.tags kind="tag" link=true icon="fa-tag" %}
+    {% include tag-list.html items=page.tags kind="tag" link=true %}
     {% endif %}
 </div>
 
-{% if page.role or page.tools or page.outcome %}
-<dl class="portfolio-summary">
-    {% if page.role %}<div><dt>担当</dt><dd>{{ page.role }}</dd></div>{% endif %}
-    {% if page.tools %}<div><dt>制作・使用</dt><dd>{{ page.tools }}</dd></div>{% endif %}
-    {% if page.outcome %}<div><dt>成果・公開先</dt><dd>{{ page.outcome }}</dd></div>{% endif %}
-</dl>
+{% if page.excerpt %}
+<p class="portfolio-lead">{{ page.excerpt }}</p>
 {% endif %}
 
 {{ content }}
