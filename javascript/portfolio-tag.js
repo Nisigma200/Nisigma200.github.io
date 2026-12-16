@@ -360,6 +360,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 初期表示はアニメーションなしで反映する
-    updateDisplay(false);
+    // 初期表示: URLパラメータで絞り込みが指定されている場合は、ボタン操作時と
+    // 同じWeb Animations APIの滑らかな移動で反映する。アニメーションなしで
+    // クラスだけ切り替えると、カード側CSS transition（旧方式）が効いてしまう。
+    // 指定がない場合は全件表示のままなのでアニメーション不要。
+    updateDisplay(currentFilter !== "all" || currentTag !== "");
 });
