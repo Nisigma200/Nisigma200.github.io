@@ -3,32 +3,33 @@ layout: default
 title: Top
 description: "西隈（ニシグマ）のプロフィール、制作物、活動内容を紹介する個人サイトのトップページです。"
 css_path:
-- css/about.css
 - css/index.css
 create-date: 2026-02-14
-update-date: 2026-12-16
+update-date: 2026-12-17
 ---
 
-<h1>About Me</h1>
-<div class="about-me img-frame">
-  <div class="icon">
-    {% include logo-icon.html %}
+<section class="profile">
+  <div class="profile-id">
+    <div class="icon">
+      {% include logo-icon.html %}
+    </div>
+    <h1 class="profile-name">西隈（ニシグマ）</h1>
   </div>
-  <p>西隈（ニシグマ）</p>
-</div>
-<p>書家の末席を汚してるプログラマー。<br>
-  古の時代、友人と共にMinecraftのミニゲーム用プラグインを開発したことをきっかけに、プログラミングの沼へと足を踏み入れる。以来、設計を組み立てて思い通りの挙動を組み上げる構築の面白さに魅せられ、コードを書き続けている。<br>
-  その一方で書道家としても活動中。古典の臨書から条幅作品の制作、さらには自ら印を刻む篆刻まで幅広く手を広げ、線質や文字の配置、空間の美しさを模索している。
-</p>
+  <p class="profile-text">書家の末席を汚してるプログラマー。<br>
+    古の時代、友人と共にMinecraftのミニゲーム用プラグインを開発したことをきっかけに、プログラミングの沼へと足を踏み入れる。以来、設計を組み立てて思い通りの挙動を組み上げる構築の面白さに魅せられ、コードを書き続けている。<br>
+    その一方で書道家としても活動中。古典の臨書から条幅作品の制作、さらには自ら印を刻む篆刻まで幅広く手を広げ、線質や文字の配置、空間の美しさを模索している。
+  </p>
+</section>
 
-<h2>活動新着</h2>
+<h2 class="top-heading">活動新着</h2>
 <section class="news">
   <div class="portfolio-feed">
     {% assign sorted_portfolio = site.portfolio | sort: "create-date" | reverse %}
     {% for post in sorted_portfolio limit:5 %}
     <article class="portfolio-item">
       <a href="{{ post.url | relative_url }}" class="portfolio-link">
-        <div class="categories">
+        <span class="date">{{ post.create-date | date: "%Y/%m/%d" }}</span>
+        <span class="categories">
           {% if post.categories %}
           {% for cat in post.categories limit:2 %}
           <span class="category">{{ cat }}</span>
@@ -36,36 +37,32 @@ update-date: 2026-12-16
           {% else %}
           <span class="category">Portfolio</span>
           {% endif %}
-        </div>
-        <span class="date">{{ post.create-date | date: "%Y/%m/%d" }}</span>
+        </span>
         <span class="portfolio-title">{{ post.title }}</span>
       </a>
-      <p>{{ post.excerpt | strip_html | truncate: 100 }}</p>
     </article>
     {% endfor %}
   </div>
   <div class="feed-footer">
-    <a href="{{ '/portfolio/' | relative_url }}" class="feed-more-link">
-      ポートフォリオ一覧を見る
-    </a>
+    <a href="{{ '/portfolio/' | relative_url }}" class="feed-more-link">ポートフォリオ一覧を見る</a>
   </div>
 </section>
 
-<section class="contact-cta">
-  <h2>ご依頼・ご相談</h2>
-  <p>制作のご相談や、このサイトに関する連絡はお問い合わせフォームからどうぞ。内容を確認のうえ、返信します。</p>
-  <a href="{{ '/contact/' | relative_url }}" class="contact-cta-link">お問い合わせフォームへ</a>
-</section>
-
-<section class="nav-cards">
-  <a href="/about/" class="card">
-    <h2>About</h2>
-    <p>プロフィールや活動経歴の詳細はこちら。</p>
-    <span class="card-link">詳しく見る</span>
+<nav class="top-nav">
+  <a href="/about/" class="top-nav-row">
+    <span class="top-nav-name">About</span>
+    <span class="top-nav-desc">プロフィールや活動経歴の詳細はこちら。</span>
   </a>
-  <a href="/links/" class="card">
-    <h2>Links</h2>
-    <p>各種SNSや外部アカウントの一覧はこちら。</p>
-    <span class="card-link">詳しく見る</span>
+  <a href="/portfolio/" class="top-nav-row">
+    <span class="top-nav-name">Portfolio</span>
+    <span class="top-nav-desc">制作物の一覧はこちら。</span>
   </a>
-</section>
+  <a href="/links/" class="top-nav-row">
+    <span class="top-nav-name">Links</span>
+    <span class="top-nav-desc">各種SNSや外部アカウントの一覧はこちら。</span>
+  </a>
+  <a href="/contact/" class="top-nav-row">
+    <span class="top-nav-name">Contact</span>
+    <span class="top-nav-desc">制作のご相談や、このサイトに関する連絡はこちら。</span>
+  </a>
+</nav>
