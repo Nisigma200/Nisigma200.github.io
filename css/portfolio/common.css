@@ -413,10 +413,3 @@ div.meta-container .tag-label.clickable-tag:hover {
     }
 }
 
-/* タグのグループ名（形式・技術）。定義は _data/tags.yml */
-.tag-group-name {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--color-hover);
-}

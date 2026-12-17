@@ -3,8 +3,8 @@
   include.items: 表示する値の配列
   include.kind: "category" または "tag"（リンク先パラメータとラベルクラスに使う）
   include.link: true ならリンク、false なら span
-  カテゴリの表示名は _data/categories.yml、タグのグループと並び順は _data/tags.yml から引く。
-  定義にないタグは「その他」として末尾に表示する。
+  カテゴリの表示名は _data/categories.yml、タグの並び順は _data/tags.yml から引く。
+  タグは使用技術だけを書く。定義にないタグは末尾に表示する。
 {% endcomment %}
 {% if include.kind == "category" %}
 <div class="card-filters">
@@ -18,46 +18,26 @@
     {% endfor %}
 </div>
 {% else %}
-{% assign defined_tags = "" | split: "" %}
-{% for group in site.data.tags.groups %}
-{% assign defined_tags = defined_tags | concat: group.tags %}
-{% endfor %}
-{% for group in site.data.tags.groups %}
-{% assign group_items = "" | split: "" %}
-{% for tag in group.tags %}
+{% assign sorted_items = "" | split: "" %}
+{% for tag in site.data.tags.tags %}
 {% if include.items contains tag %}
-{% assign group_items = group_items | push: tag %}
+{% assign sorted_items = sorted_items | push: tag %}
 {% endif %}
 {% endfor %}
-{% if group_items.size > 0 %}
+{% for item in include.items %}
+{% unless site.data.tags.tags contains item %}
+{% assign sorted_items = sorted_items | push: item %}
+{% endunless %}
+{% endfor %}
+{% if sorted_items.size > 0 %}
 <div class="card-tags">
-    <span class="tag-group-name">{{ group.name }}</span>
-    {% for item in group_items %}
+    {% for item in sorted_items %}
     {% assign slug = item | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
     {% capture chip_class %}tag-label{% if site.data.logos.valid contains slug %} inline-logo {{ slug }}{% endif %} clickable-tag{% endcapture %}
     {% if include.link %}
     <a href="/portfolio/?tag={{ item | url_encode }}" class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</a>
     {% else %}
     <span class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</span>
-    {% endif %}
-    {% endfor %}
-</div>
-{% endif %}
-{% endfor %}
-{% assign other_items = "" | split: "" %}
-{% for item in include.items %}
-{% unless defined_tags contains item %}
-{% assign other_items = other_items | push: item %}
-{% endunless %}
-{% endfor %}
-{% if other_items.size > 0 %}
-<div class="card-tags">
-    <span class="tag-group-name">その他</span>
-    {% for item in other_items %}
-    {% if include.link %}
-    <a href="/portfolio/?tag={{ item | url_encode }}" class="tag-label clickable-tag" data-tag="{{ item }}">{{ item }}</a>
-    {% else %}
-    <span class="tag-label clickable-tag" data-tag="{{ item }}">{{ item }}</span>
     {% endif %}
     {% endfor %}
 </div>
