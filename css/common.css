@@ -1285,85 +1285,87 @@ header .contents {
   text-decoration: underline;
 }
 
-/* 検索 */
-header .gcse-search {
+/* 検索（Google Programmable Search Engine）
+   Google側のCSSより詳細度を上げるため header .left-search を前置し、
+   !important は使わない */
+header .left-search .gcse-search {
   width: 100%;
   max-width: 280px;
-  display: flex !important;
-  align-items: center !important;
-  height: 100% !important;
+  display: flex;
+  align-items: center;
+  height: 100%;
 }
 
-header .gsc-control-cse {
-  padding: 0 !important;
-  background-color: transparent !important;
-  border: none !important;
-  width: 100% !important;
-  display: flex !important;
-  align-items: center !important;
+header .left-search .gsc-control-cse {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  width: 100%;
+  display: flex;
+  align-items: center;
 }
 
-header form.gsc-search-box {
-  margin: 0 !important;
-  padding: 0 !important;
-  width: 100% !important;
-  display: flex !important;
-  align-items: center !important;
+header .left-search form.gsc-search-box {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
 }
 
-header table.gsc-search-box {
-  margin: 0 !important;
-  margin-bottom: 0 !important;
-  width: 100% !important;
-  border-collapse: collapse !important;
-  border-spacing: 0 !important;
-  display: flex !important;
-  align-items: center !important;
+header .left-search table.gsc-search-box {
+  margin: 0;
+  margin-bottom: 0;
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  display: flex;
+  align-items: center;
 }
 
-header table.gsc-search-box tbody,
-header table.gsc-search-box tr {
-  display: flex !important;
-  align-items: center !important;
-  width: 100% !important;
+header .left-search table.gsc-search-box tbody,
+header .left-search table.gsc-search-box tr {
+  display: flex;
+  align-items: center;
+  width: 100%;
 }
 
-header td.gsc-input {
-  padding: 0 !important;
-  vertical-align: middle !important;
-  flex: 1 !important;
+header .left-search td.gsc-input {
+  padding: 0;
+  vertical-align: middle;
+  flex: 1;
 }
 
-header .gsc-input-box {
-  border: 1px solid var(--color-second) !important;
-  border-radius: 20px !important;
-  background: var(--color-white) !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
-  transition: border-color var(--trans-time) var(--trans-ease), background-color var(--trans-time) var(--trans-ease) !important;
+header .left-search .gsc-input-box {
+  border: 1px solid var(--color-second);
+  border-radius: 20px;
+  background: var(--color-white);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: border-color var(--trans-time) var(--trans-ease), background-color var(--trans-time) var(--trans-ease);
   overflow: hidden;
-  height: 36px !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
+  height: 36px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
 }
 
-header .gsc-input-box-focus {
-  border-color: #4a90e2 !important;
-  background: var(--color-white) !important;
+header .left-search .gsc-input-box-focus {
+  border-color: #4a90e2;
+  background: var(--color-white);
 }
 
-header table.gsc-input {
-  height: 100% !important;
-  border-collapse: collapse !important;
+header .left-search table.gsc-input {
+  height: 100%;
+  border-collapse: collapse;
 }
 
-header table.gsc-input td.gsib_a {
-  vertical-align: middle !important;
-  height: 100% !important;
+header .left-search table.gsc-input td.gsib_a {
+  vertical-align: middle;
+  height: 100%;
 }
 
-header table.gsc-input td.gsib_b {
-  vertical-align: middle !important;
+header .left-search table.gsc-input td.gsib_b {
+  vertical-align: middle;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1371,18 +1373,19 @@ header table.gsc-input td.gsib_b {
   padding-right: 8px;
 }
 
-header .gsst_b {
-  padding: 0 !important;
-  height: 100% !important;
+header .left-search .gsst_b {
+  padding: 0;
+  height: 100%;
   display: flex;
   align-items: center;
 }
 
-header .gsst_b[style*="display: none"] {
+/* Google側がインラインstyleで隠すため、ここだけ !important が必要 */
+header .left-search .gsst_b[style*="display: none"] {
   display: none !important;
 }
 
-header a.gsst_a {
+header .left-search a.gsst_a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1392,7 +1395,7 @@ header a.gsst_a {
   text-decoration: none;
 }
 
-header .gsc-clear-button {
+header .left-search .gsc-clear-button {
   margin: 0;
   padding: 0;
   display: flex;
@@ -1401,22 +1404,22 @@ header .gsc-clear-button {
   line-height: 1;
 }
 
-header input.gsc-input {
-  background: transparent !important;
-  font-size: 13px !important;
-  color: var(--color-text) !important;
-  padding: 0 !important;
-  height: 100% !important;
-  vertical-align: middle !important;
-  margin: 0 !important;
+header .left-search input.gsc-input {
+  background: transparent;
+  font-size: 13px;
+  color: var(--color-text);
+  padding: 0;
+  height: 100%;
+  vertical-align: middle;
+  margin: 0;
 }
 
-header input.gsc-input::placeholder {
-  color: #757575 !important;
+header .left-search input.gsc-input::placeholder {
+  color: #757575;
 }
 
-header td.gsc-search-button {
-  display: none !important;
+header .left-search td.gsc-search-button {
+  display: none;
 }
 
 /* ハンバーガーメニュー */
