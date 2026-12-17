@@ -1,26 +1,65 @@
 {% comment %}
-  カテゴリ／タグのチップ一覧。
+  カテゴリ／タグの一覧。
   include.items: 表示する値の配列
   include.kind: "category" または "tag"（リンク先パラメータとラベルクラスに使う）
   include.link: true ならリンク、false なら span
-  include.icon: 見出しアイコンの Font Awesome クラス（省略可）
+  カテゴリの表示名は _data/categories.yml、タグのグループと並び順は _data/tags.yml から引く。
+  定義にないタグは「その他」として末尾に表示する。
 {% endcomment %}
 {% if include.kind == "category" %}
-{% assign container_class = "card-filters" %}
-{% assign label_class = "filter-label" %}
-{% else %}
-{% assign container_class = "card-tags" %}
-{% assign label_class = "tag-label" %}
-{% endif %}
-<div class="{{ container_class }}">
-    <span class="title-tag awesome-font-free">{% if include.icon %}<span class="fa-solid {{ include.icon }}"></span>{% endif %}</span>
+<div class="card-filters">
     {% for item in include.items %}
-    {% assign slug = item | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
-    {% capture chip_class %}{{ label_class }}{% if site.data.logos.valid contains slug %} inline-logo {{ slug }}{% endif %} clickable-tag{% endcapture %}
+    {% assign label = site.data.categories[item] | default: item %}
     {% if include.link %}
-    <a href="/portfolio/?{{ include.kind }}={{ item | url_encode }}" class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</a>
+    <a href="/portfolio/?category={{ item | url_encode }}" class="filter-label clickable-tag" data-tag="{{ item }}">{{ label }}</a>
+    {% else %}
+    <span class="filter-label clickable-tag" data-tag="{{ item }}">{{ label }}</span>
+    {% endif %}
+    {% endfor %}
+</div>
+{% else %}
+{% assign defined_tags = "" | split: "" %}
+{% for group in site.data.tags.groups %}
+{% assign defined_tags = defined_tags | concat: group.tags %}
+{% endfor %}
+{% for group in site.data.tags.groups %}
+{% assign group_items = "" | split: "" %}
+{% for tag in group.tags %}
+{% if include.items contains tag %}
+{% assign group_items = group_items | push: tag %}
+{% endif %}
+{% endfor %}
+{% if group_items.size > 0 %}
+<div class="card-tags">
+    <span class="tag-group-name">{{ group.name }}</span>
+    {% for item in group_items %}
+    {% assign slug = item | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
+    {% capture chip_class %}tag-label{% if site.data.logos.valid contains slug %} inline-logo {{ slug }}{% endif %} clickable-tag{% endcapture %}
+    {% if include.link %}
+    <a href="/portfolio/?tag={{ item | url_encode }}" class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</a>
     {% else %}
     <span class="{{ chip_class }}" data-tag="{{ item }}">{{ item }}</span>
     {% endif %}
     {% endfor %}
 </div>
+{% endif %}
+{% endfor %}
+{% assign other_items = "" | split: "" %}
+{% for item in include.items %}
+{% unless defined_tags contains item %}
+{% assign other_items = other_items | push: item %}
+{% endunless %}
+{% endfor %}
+{% if other_items.size > 0 %}
+<div class="card-tags">
+    <span class="tag-group-name">その他</span>
+    {% for item in other_items %}
+    {% if include.link %}
+    <a href="/portfolio/?tag={{ item | url_encode }}" class="tag-label clickable-tag" data-tag="{{ item }}">{{ item }}</a>
+    {% else %}
+    <span class="tag-label clickable-tag" data-tag="{{ item }}">{{ item }}</span>
+    {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+{% endif %}

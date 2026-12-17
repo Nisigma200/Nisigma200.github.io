@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const domCategories = [...new Set(Array.from(filterButtons, (btn) => btn.dataset.target).filter(Boolean))];
     const categoryValues = domCategories.length > 0
         ? domCategories
-        : ["all", "dev", "design", "management", "calligraphy"];
+        : ["all", "dev", "design", "calligraphy"];
 
     const getTagName = (el) => el.getAttribute("data-tag") || el.textContent.trim();
 
@@ -45,8 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
         syncActive(filterButtons, (btn) => btn.dataset.target === currentFilter);
     }
 
-    // タグダイアログの選択肢を生成する（カテゴリ名はタグとして扱わない）
-    if (tagDialogOptions) {
+    // タグダイアログの選択肢は _data/tags.yml の定義順でサーバー側に描画済み。
+    // 描画されていない場合だけ、カードから生成する（カテゴリ名はタグとして扱わない）
+    if (tagDialogOptions && !tagDialogOptions.querySelector('.tag-option-btn[data-value]:not([data-value=""])')) {
         const allTags = new Set();
         cards.forEach((card) => {
             cardData.get(card).tags.forEach((tagName) => {
@@ -67,6 +68,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         if (currentTag && currentTagLabel) {
+            currentTagLabel.textContent = currentTag;
+        }
+    }
+
+    if (currentTag) {
+        document.querySelectorAll(".tag-option-btn").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.value === currentTag);
+        });
+        if (currentTagLabel) {
             currentTagLabel.textContent = currentTag;
         }
     }
