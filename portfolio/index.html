@@ -34,18 +34,9 @@ breadcrumb_icon: folder
                         {% for item in site.portfolio %}
                         {% assign used_tags = used_tags | concat: item.tags %}
                         {% endfor %}
-                        {% for group in site.data.tags.groups %}
-                        {% assign group_used = false %}
-                        {% for tag in group.tags %}
-                        {% if used_tags contains tag %}{% assign group_used = true %}{% endif %}
-                        {% endfor %}
-                        {% if group_used %}
-                        <p class="tag-group-heading">{{ group.name }}</p>
-                        {% for tag in group.tags %}
+                        {% for tag in site.data.tags.tags %}
                         {% if used_tags contains tag %}
                         <button type="button" class="tag-option-btn" data-value="{{ tag }}">{{ tag }}</button>
-                        {% endif %}
-                        {% endfor %}
                         {% endif %}
                         {% endfor %}
                     </div>
