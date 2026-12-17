@@ -1355,6 +1355,7 @@ header .left-search .gsc-input-box-focus {
 }
 
 header .left-search table.gsc-input {
+  width: 100%;
   height: 100%;
   border-collapse: collapse;
 }
@@ -1370,11 +1371,12 @@ header .left-search table.gsc-input td.gsib_b {
   align-items: center;
   justify-content: center;
   height: 100%;
-  padding-right: 8px;
+  /* Google側の指定で×印が枠から離れるため、ここは !important で固定する */
+  padding: 0 8px 0 0 !important;
 }
 
 header .left-search .gsst_b {
-  padding: 0;
+  padding: 0 !important;
   height: 100%;
   display: flex;
   align-items: center;
