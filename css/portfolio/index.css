@@ -361,7 +361,7 @@
 }
 
 .card-filters .title-tag::before {
-    content: "\f02b";
+    content: "\f5fd";
     margin-right: 5px;
     color: var(--color-thin);
 }
@@ -378,7 +378,7 @@
 }
 
 .card-tags .title-tag::before {
-    content: "\f5fd";
+    content: "\f02b";
     margin-right: 5px;
     color: var(--color-thin);
 }
