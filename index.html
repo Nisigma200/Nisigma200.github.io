@@ -30,6 +30,7 @@ update-date: 2026-12-17
       <a href="{{ post.url | relative_url }}" class="portfolio-link">
         <span class="date">{{ post.create-date | date: "%Y/%m/%d" }}</span>
         <span class="categories">
+          <span class="title-tag awesome-font-free"><span class="fa-solid fa-layer-group"></span></span>
           {% if post.categories %}
           {% for cat in post.categories limit:2 %}
           <span class="category">{{ site.data.categories[cat] | default: cat }}</span>
