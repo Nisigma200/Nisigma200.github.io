@@ -1363,6 +1363,10 @@ header .left-search table.gsc-input {
 header .left-search table.gsc-input td.gsib_a {
   vertical-align: middle;
   height: 100%;
+  /* Google側の width: 100% で×印のセルが枠外へ押し出されるため打ち消す */
+  width: auto !important;
+  flex: 1;
+  min-width: 0;
 }
 
 header .left-search table.gsc-input td.gsib_b {
@@ -1373,6 +1377,8 @@ header .left-search table.gsc-input td.gsib_b {
   height: 100%;
   /* Google側の指定で×印が枠から離れるため、ここは !important で固定する */
   padding: 0 8px 0 0 !important;
+  width: auto !important;
+  flex: none;
 }
 
 header .left-search .gsst_b {
