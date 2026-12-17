@@ -54,9 +54,6 @@ div.meta-container .card-tags {
 }
 
 /* 見出しアイコンは使わない */
-div.meta-container .title-tag {
-    display: none;
-}
 
 /* カテゴリ：黒帯ラベル */
 div.meta-container .filter-label.clickable-tag {

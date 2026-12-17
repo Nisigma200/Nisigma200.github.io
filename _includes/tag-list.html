@@ -3,11 +3,13 @@
   include.items: 表示する値の配列
   include.kind: "category" または "tag"（リンク先パラメータとラベルクラスに使う）
   include.link: true ならリンク、false なら span
+  include.icon: 見出しアイコンの Font Awesome クラス（省略可。一覧カードではCSSの疑似要素で表示）
   カテゴリの表示名は _data/categories.yml、タグの並び順は _data/tags.yml から引く。
   タグは使用技術だけを書く。定義にないタグは末尾に表示する。
 {% endcomment %}
 {% if include.kind == "category" %}
 <div class="card-filters">
+    <span class="title-tag awesome-font-free">{% if include.icon %}<span class="fa-solid {{ include.icon }}"></span>{% endif %}</span>
     {% for item in include.items %}
     {% assign label = site.data.categories[item] | default: item %}
     {% if include.link %}
@@ -31,6 +33,7 @@
 {% endfor %}
 {% if sorted_items.size > 0 %}
 <div class="card-tags">
+    <span class="title-tag awesome-font-free">{% if include.icon %}<span class="fa-solid {{ include.icon }}"></span>{% endif %}</span>
     {% for item in sorted_items %}
     {% assign slug = item | downcase | replace: 'c#', 'c-sharp' | replace: 'c++', 'c-plus' | replace: 'javascript', 'js' %}
     {% capture chip_class %}tag-label{% if site.data.logos.valid contains slug %} inline-logo {{ slug }}{% endif %} clickable-tag{% endcapture %}
