@@ -6,10 +6,10 @@ layout: default
 
 <div class="meta-container">
     {% if page.categories.size > 0 %}
-    {% include tag-list.html items=page.categories kind="category" link=true icon="fa-folder" %}
+    {% include tag-list.html items=page.categories kind="category" link=true icon="fa-tag" %}
     {% endif %}
     {% if page.tags.size > 0 %}
-    {% include tag-list.html items=page.tags kind="tag" link=true icon="fa-tag" %}
+    {% include tag-list.html items=page.tags kind="tag" link=true icon="fa-layer-group" %}
     {% endif %}
 </div>
 

@@ -378,7 +378,7 @@
 }
 
 .card-tags .title-tag::before {
-    content: "\f121";
+    content: "\f5fd";
     margin-right: 5px;
     color: var(--color-thin);
 }
