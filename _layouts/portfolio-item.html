@@ -62,7 +62,7 @@ layout: default
     <div class="related-articles-more-container">
         {% for category in page.categories %}
         <a href="/portfolio/?category={{ category | url_encode }}" class="related-articles-more">
-            {{ category }}の記事一覧を見る
+            {{ site.data.categories[category] | default: category }}の記事一覧を見る
         </a>
         {% endfor %}
     </div>

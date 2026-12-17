@@ -6,7 +6,7 @@ css_path:
 - css/portfolio/index.css
 js_path: javascript/portfolio-tag.js
 create-date: 2026-02-16
-update-date: 2026-09-21
+update-date: 2026-12-17
 breadcrumb_icon: folder
 ---
 
@@ -17,7 +17,6 @@ breadcrumb_icon: folder
         <button type="button" class="filter-btn active" data-target="all">全 て</button>
         <button type="button" class="filter-btn" data-target="dev">開 発</button>
         <button type="button" class="filter-btn" data-target="design">デザイン</button>
-        <button type="button" class="filter-btn" data-target="management">運 営</button>
         <button type="button" class="filter-btn" data-target="calligraphy">書道</button>
     </div>
 
@@ -31,6 +30,24 @@ breadcrumb_icon: folder
                     <h2>タグの選択</h2>
                     <div id="tag-dialog-options" class="dialog-options tag-dialog-options">
                         <button type="button" class="tag-option-btn active" data-value="">すべてのタグ</button>
+                        {% assign used_tags = "" | split: "" %}
+                        {% for item in site.portfolio %}
+                        {% assign used_tags = used_tags | concat: item.tags %}
+                        {% endfor %}
+                        {% for group in site.data.tags.groups %}
+                        {% assign group_used = false %}
+                        {% for tag in group.tags %}
+                        {% if used_tags contains tag %}{% assign group_used = true %}{% endif %}
+                        {% endfor %}
+                        {% if group_used %}
+                        <p class="tag-group-heading">{{ group.name }}</p>
+                        {% for tag in group.tags %}
+                        {% if used_tags contains tag %}
+                        <button type="button" class="tag-option-btn" data-value="{{ tag }}">{{ tag }}</button>
+                        {% endif %}
+                        {% endfor %}
+                        {% endif %}
+                        {% endfor %}
                     </div>
                     <button type="button" id="close-tag-dialog" class="dialog-close-btn">閉じる</button>
                 </div>
