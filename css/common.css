@@ -1363,29 +1363,20 @@ header .left-search table.gsc-input {
 header .left-search table.gsc-input td.gsib_a {
   vertical-align: middle;
   height: 100%;
-  /* Google側の width: 100% で×印のセルが枠外へ押し出されるため打ち消す */
-  width: auto !important;
-  flex: 1;
-  min-width: 0;
+  padding: 0;
 }
 
 header .left-search table.gsc-input td.gsib_b {
+  /* tdにflexを付けるとテーブル配置が崩れて×印が枠外へ出るため、table-cellのままにする */
   vertical-align: middle;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   height: 100%;
-  /* Google側の指定で×印が枠から離れるため、ここは !important で固定する */
-  padding: 0 8px 0 0 !important;
-  width: auto !important;
-  flex: none;
+  padding: 0 10px 0 0;
+  white-space: nowrap;
 }
 
 header .left-search .gsst_b {
-  padding: 0 !important;
-  height: 100%;
-  display: flex;
-  align-items: center;
+  padding: 0;
+  line-height: 1;
 }
 
 /* Google側がインラインstyleで隠すため、ここだけ !important が必要 */
@@ -1394,13 +1385,11 @@ header .left-search .gsst_b[style*="display: none"] {
 }
 
 header .left-search a.gsst_a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  padding: 0;
+  display: inline-block;
+  padding: 0 2px;
   line-height: 1;
   text-decoration: none;
+  vertical-align: middle;
 }
 
 header .left-search .gsc-clear-button {
