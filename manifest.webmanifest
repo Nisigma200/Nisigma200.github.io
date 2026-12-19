@@ -1,1 +1,28 @@
-ewogICJuYW1lIjogIuilv+maiOOCteOCpOODiCIsCiAgInNob3J0X25hbWUiOiAi6KW/6ZqIIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogImJyb3dzZXIiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMyNDI0MjQiLAogICJ0aGVtZV9jb2xvciI6ICIjMjQyNDI0IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiL2ltYWdlL2Zhdmljb24vaWNvbi0xOTIucG5nIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmciLAogICAgICAicHVycG9zZSI6ICJhbnkiCiAgICB9LAogICAgewogICAgICAic3JjIjogIi9pbWFnZS9mYXZpY29uL2ljb24tNTEyLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwKICAgICAgInB1cnBvc2UiOiAiYW55IgogICAgfSwKICAgIHsKICAgICAgInNyYyI6ICIvaW1hZ2UvZmF2aWNvbi9pY29uLW1hc2thYmxlLTUxMi5wbmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIsCiAgICAgICJwdXJwb3NlIjogIm1hc2thYmxlIgogICAgfQogIF0KfQo=
+{
+  "name": "西隈サイト",
+  "short_name": "西隈",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#242424",
+  "theme_color": "#242424",
+  "icons": [
+    {
+      "src": "/image/favicon/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/image/favicon/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/image/favicon/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
