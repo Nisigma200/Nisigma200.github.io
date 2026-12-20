@@ -14,3 +14,7 @@
   footer_label: Privacy policy
   url: /policy/privacy-policy/
   mobile_only: true
+- label: RSS
+  footer_label: RSS
+  url: /feed.xml
+  footer_only: true

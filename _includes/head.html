@@ -7,6 +7,7 @@
     {% if page.robots %}<meta name="robots" content="{{ page.robots }}">{% endif %}
     {% if page.refresh_url %}<meta http-equiv="refresh" content="{{ page.refresh_seconds | default: 3 }};URL='{{ page.refresh_url | relative_url }}'">{% endif %}
     <meta name="theme-color" content="#242424">
+    <link rel="alternate" type="application/atom+xml" title="西隈 新着" href="{{ '/feed.xml' | relative_url }}">
     <link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
 
     <!-- 外部ドメインへの事前接続を一括定義） -->

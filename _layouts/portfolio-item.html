@@ -19,6 +19,26 @@ layout: default
 
 {{ content }}
 
+<!-- 前後の記事（作成日順） -->
+{% assign chronological = site.portfolio | sort: 'create-date' %}
+{% for post in chronological %}
+{% if post.url == page.url %}
+{% assign current_index = forloop.index0 %}
+{% endif %}
+{% endfor %}
+{% if current_index %}
+{% assign prev_index = current_index | minus: 1 %}
+{% assign next_index = current_index | plus: 1 %}
+<nav class="portfolio-pager">
+    {% if prev_index >= 0 %}
+    <a href="{{ chronological[prev_index].url | relative_url }}" class="portfolio-pager-link portfolio-pager-prev">前の記事：{{ chronological[prev_index].title }}</a>
+    {% endif %}
+    {% if next_index < chronological.size %}
+    <a href="{{ chronological[next_index].url | relative_url }}" class="portfolio-pager-link portfolio-pager-next">次の記事：{{ chronological[next_index].title }}</a>
+    {% endif %}
+</nav>
+{% endif %}
+
 <!-- 同じカテゴリの記事 -->
 {% if page.categories.size > 0 %}
 {% assign related_count = 0 %}

@@ -34,6 +34,13 @@ fonts:
 
 plugins:
     - jekyll-sitemap
+    - jekyll-feed
+
+# RSSフィードはポートフォリオの新着を対象にする
+feed:
+    collections:
+        portfolio:
+            path: "/feed.xml"
 
 collections:
     portfolio:

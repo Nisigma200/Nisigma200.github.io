@@ -410,3 +410,24 @@ div.meta-container .tag-label.clickable-tag:hover {
     }
 }
 
+
+/* 前後の記事リンク */
+.portfolio-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 32px 0 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-second);
+}
+
+.portfolio-pager-link {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.portfolio-pager-next {
+    margin-left: auto;
+    text-align: right;
+}
