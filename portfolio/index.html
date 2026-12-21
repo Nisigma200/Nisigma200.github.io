@@ -65,17 +65,17 @@ breadcrumb_icon: folder
 
 <div class="card-contents">
     <div class="card-grid">
-        {% assign portfolio_items = site.portfolio | sort: "create-date" | reverse %}
+        {% assign portfolio_items = site.portfolio | sort: "date" | reverse %}
         {% for item in portfolio_items %}
         {% assign number = forloop.rindex | prepend: '0' %}
         {% assign all_tags = item.categories | concat: item.tags %}
-        <div class="card-blog-a" data-number="{{ number | slice: -2, 2 }}" data-tags="{{ all_tags | join: ',' }}" data-date="{{ item.create-date | date: '%Y-%m-%d' }}">
+        <div class="card-blog-a" data-number="{{ number | slice: -2, 2 }}" data-tags="{{ all_tags | join: ',' }}" data-date="{{ item.date | date: '%Y-%m-%d' }}">
             <a href="{{ item.url | relative_url }}" class="card-link">
                 {% capture thumb_alt %}{{ item.title }} サムネイル{% endcapture %}
                 {% include picture.html src=item.thumbnail alt=thumb_alt %}
                 <div class="card-blog-content">
                     <div class="card-date-info">
-                        <time datetime="{{ item.create-date | date: '%Y-%m-%d' }}"><span class="card-date"></span>{{ item.create-date | date: '%Y.%m.%d' }}</time>
+                        <time datetime="{{ item.date | date: '%Y-%m-%d' }}"><span class="card-date"></span>{{ item.date | date: '%Y.%m.%d' }}</time>
                     </div>
                     <h2 class="card-title">{{ item.title }}</h2>
                     <p class="card-excerpt">

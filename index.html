@@ -24,11 +24,11 @@ update-date: 2026-12-17
 <h2 class="top-heading">活動新着</h2>
 <section class="news">
   <div class="portfolio-feed">
-    {% assign sorted_portfolio = site.portfolio | sort: "create-date" | reverse %}
+    {% assign sorted_portfolio = site.portfolio | sort: "date" | reverse %}
     {% for post in sorted_portfolio limit:5 %}
     <article class="portfolio-item">
       <a href="{{ post.url | relative_url }}" class="portfolio-link">
-        <span class="date">{{ post.create-date | date: "%Y/%m/%d" }}</span>
+        <span class="date">{{ post.date | date: "%Y/%m/%d" }}</span>
         <span class="categories">
           {% if post.categories %}
           {% for cat in post.categories limit:2 %}
