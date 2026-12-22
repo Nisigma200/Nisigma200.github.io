@@ -26,6 +26,36 @@ update-date: 2026-12-17
   <div class="portfolio-feed">
     {% assign sorted_portfolio = site.portfolio | sort: "create-date" | reverse %}
     {% for post in sorted_portfolio limit:5 %}
+    {% if forloop.first %}
+    <article class="portfolio-item featured">
+      <a href="{{ post.url | relative_url }}" class="featured-link">
+        {% if post.thumbnail %}
+        <span class="featured-media">
+          {% capture feat_alt %}{{ post.title }} サムネイル{% endcapture %}
+          {% include picture.html src=post.thumbnail alt=feat_alt loading="eager" %}
+        </span>
+        {% endif %}
+        <span class="featured-body">
+          <span class="featured-row">
+            <span class="date">{{ post.create-date | date: "%Y/%m/%d" }}</span>
+            <span class="categories">
+              {% if post.categories %}
+              {% for cat in post.categories limit:2 %}
+              <span class="category">{{ site.data.categories[cat] | default: cat }}</span>
+              {% endfor %}
+              {% else %}
+              <span class="category">Portfolio</span>
+              {% endif %}
+            </span>
+          </span>
+          <span class="featured-title">{{ post.title }}</span>
+          {% if post.excerpt %}
+          <span class="featured-excerpt">{{ post.excerpt | strip_html | strip_newlines | truncate: 120 }}</span>
+          {% endif %}
+        </span>
+      </a>
+    </article>
+    {% else %}
     <article class="portfolio-item">
       <a href="{{ post.url | relative_url }}" class="portfolio-link">
         <span class="date">{{ post.create-date | date: "%Y/%m/%d" }}</span>
@@ -41,6 +71,7 @@ update-date: 2026-12-17
         <span class="portfolio-title">{{ post.title }}</span>
       </a>
     </article>
+    {% endif %}
     {% endfor %}
   </div>
   <div class="feed-footer">

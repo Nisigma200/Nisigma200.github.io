@@ -2028,6 +2028,20 @@ footer .copyright {
 
 /* ↑ PageTop ↑ */
 
+/* ページトップボタンはJS有効時に限り、スクロール後にだけ出す。
+   JS無効時は従来どおり常時表示（html.js が付かないため、この規則は効かない） */
+html.js #page-top {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.js #page-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
 @media (prefers-color-scheme: dark) {
   body {
     background-color: var(--color-white);

@@ -11,29 +11,44 @@ breadcrumb_icon: sitemap
 
 <h1>サイトマップ</h1>
 
-<ul class="sitemap-list">
-    <li>
-        <a class="a" rel="noopener" href="{{ '/' | relative_url }}">トップページ</a>
-    </li>
-    <li>
-        <a class="a" rel="noopener" href="{{ '/portfolio' | relative_url }}">ポートフォリオ</a>
-        <ul>
-            {% assign sorted_portfolio = site.portfolio | sort: "create-date" | reverse %}
-            {% for item in sorted_portfolio %}
-            <li>
-                <a class="a" rel="noopener" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-            </li>
-            {% endfor %}
-        </ul>
-    </li>
-    {% assign sorted_pages = site.pages | sort: "create-date" | reverse %}
-    {% for node in sorted_pages %}
-    {% if node.title and node.url != "/" and node.url != "/sitemap/" and node.url != "/404.html" %}
-    {% unless node.url contains "search" %}
-    <li>
-        <a class="a" rel="noopener" href="{{ node.url | relative_url }}">{{ node.title }}</a>
-    </li>
-    {% endunless %}
-    {% endif %}
-    {% endfor %}
-</ul>
+<section class="sitemap-group">
+    <h2 class="sitemap-heading">トップ</h2>
+    <ul class="sitemap-list">
+        <li>
+            <a class="a" rel="noopener" href="{{ '/' | relative_url }}">トップページ</a>
+        </li>
+    </ul>
+</section>
+
+<section class="sitemap-group">
+    <h2 class="sitemap-heading">ポートフォリオ</h2>
+    <ul class="sitemap-list">
+        <li>
+            <a class="a" rel="noopener" href="{{ '/portfolio' | relative_url }}">ポートフォリオ</a>
+            <ul>
+                {% assign sorted_portfolio = site.portfolio | sort: "create-date" | reverse %}
+                {% for item in sorted_portfolio %}
+                <li>
+                    <a class="a" rel="noopener" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </li>
+    </ul>
+</section>
+
+<section class="sitemap-group">
+    <h2 class="sitemap-heading">その他のページ</h2>
+    <ul class="sitemap-list">
+        {% assign sorted_pages = site.pages | sort: "create-date" | reverse %}
+        {% for node in sorted_pages %}
+        {% if node.title and node.url != "/" and node.url != "/sitemap/" and node.url != "/404.html" %}
+        {% unless node.url contains "search" %}
+        <li>
+            <a class="a" rel="noopener" href="{{ node.url | relative_url }}">{{ node.title }}</a>
+        </li>
+        {% endunless %}
+        {% endif %}
+        {% endfor %}
+    </ul>
+</section>
