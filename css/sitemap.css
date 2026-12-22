@@ -1,3 +1,22 @@
+/* サイトマップ：グループ見出し＋階層ツリーの体裁 */
+
+/* グループ単位の余白 */
+.sitemap-group {
+    margin-bottom: 36px;
+}
+
+/* グループ見出し（サイト共通の見出しの調子に合わせる） */
+.sitemap-heading {
+    margin: 0 0 12px;
+    padding: 0 0 8px;
+    border-left: none;
+    border-bottom: 2px solid var(--color-main);
+    background: none;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-ink);
+}
+
 /* 全体のリスト初期化 */
 .sitemap-list,
 .sitemap-list ul {
@@ -8,18 +27,18 @@
 
 .sitemap-list li {
     position: relative;
-    margin: 8px 0;
+    margin: 6px 0;
 }
 
 /* 最上位階層を含むテキスト・リンクの基本スタイル（装飾を最小限に） */
 .sitemap-list .a,
 .sitemap-list span {
     display: inline-block;
-    padding: 4px 8px;
-    color: #334155;
+    padding: 5px 10px;
+    color: var(--color-text);
     text-decoration: none;
     border-radius: 4px;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sitemap-list span {
@@ -29,13 +48,15 @@
 .sitemap-list .a:hover {
     color: var(--color-main);
     background-color: rgba(0, 0, 0, 0.03);
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
 /* 第2階層以降のコンテナ */
 .sitemap-list ul {
     position: relative;
-    margin-top: 4px;
-    padding-left: 24px;
+    margin-top: 6px;
+    padding-left: 26px;
 }
 
 .sitemap-list ul li {
@@ -49,9 +70,9 @@
     position: absolute;
     top: -4px;
     bottom: -4px;
-    left: -12px;
+    left: -13px;
     width: 1px;
-    background-color: #cbd5e1;
+    background-color: var(--color-second);
     /* 主張しすぎない落ち着いた色 */
     transition: background-color 0.2s ease;
 }
@@ -71,10 +92,10 @@
     content: "";
     position: absolute;
     top: 50%;
-    left: -12px;
-    width: 12px;
+    left: -13px;
+    width: 13px;
     height: 1px;
-    background-color: #cbd5e1;
+    background-color: var(--color-second);
     transform: translateY(-50%);
     transition: background-color 0.2s ease;
 }

@@ -426,3 +426,93 @@
         transition: opacity 0.4s ease, max-height 0s 0.4s;
     }
 }
+
+/* --- 表示切替（グリッド／リスト） --- */
+/* 切替ボタンはJSが動く環境（html.js）でのみ出す */
+.view-toggle {
+    display: none;
+    gap: 10px;
+}
+
+html.js .view-toggle {
+    display: flex;
+}
+
+.view-btn {
+    padding: 6px 16px;
+    border: 1px solid var(--color-main);
+    background-color: transparent;
+    color: var(--color-text);
+    cursor: pointer;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.view-btn:hover {
+    background-color: #ebe8e8;
+}
+
+.view-btn[aria-pressed="true"] {
+    background-color: var(--color-main);
+    color: var(--color-white);
+    font-weight: bold;
+}
+
+/* リスト表示: カードを全幅の横並び行にする。
+   サムネイルはグリッド表示と同じく 16:9 の縦横比を維持する */
+.card-grid.is-list .card-blog-a {
+    flex: 0 0 calc(100% - 15px);
+    width: calc(100% - 15px);
+}
+
+.card-grid.is-list .card-blog-a>a {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.card-grid.is-list .card-blog-a picture {
+    flex: 0 0 42%;
+    max-width: 42%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+}
+
+.card-grid.is-list .card-blog-a img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-grid.is-list .card-blog-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-grid.is-list .card-blog-a::before {
+    top: auto;
+    bottom: 6px;
+    left: auto;
+    right: 14px;
+    font-size: 84px;
+}
+
+.card-grid.is-list .card-blog-a:hover {
+    transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+    .card-grid.is-list .card-blog-a>a {
+        flex-direction: column;
+    }
+
+    .card-grid.is-list .card-blog-a picture {
+        flex: none;
+        max-width: none;
+        width: 100%;
+    }
+}

@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 const START_YEAR = 2026;
 
 // ハンドルのおおよその半径（px）。トラッククリックとみなす許容範囲の判定に使う
@@ -17,9 +19,18 @@ window.isClickOnHandle = (rangeInput, clientX) => {
     return Math.abs(clickX - handleX) <= SLIDER_HANDLE_RADIUS;
 };
 
-document.querySelector("#page-top")?.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+const pageTopButton = document.querySelector("#page-top");
+pageTopButton?.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
 });
+
+// ページトップボタンはスクロールしたときだけ表示する
+const togglePageTopButton = () => {
+    pageTopButton?.classList.toggle("is-visible", window.scrollY > 300);
+};
+window.addEventListener("scroll", togglePageTopButton, { passive: true });
+togglePageTopButton();
 
 const currentYear = new Date().getFullYear();
 if (currentYear > START_YEAR) {

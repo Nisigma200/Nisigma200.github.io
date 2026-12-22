@@ -376,3 +376,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // 指定がない場合は全件表示のままなのでアニメーション不要。
     updateDisplay(currentFilter !== "all" || currentTag !== "");
 });
+
+// 表示切替（グリッド／リスト）。選択は localStorage に保存し、次回も引き継ぐ。
+// 絞り込み側とは DOM のクラス（is-list）を通じてだけ連携する。
+document.addEventListener("DOMContentLoaded", () => {
+    const cardGrid = document.querySelector(".card-grid");
+    const viewButtons = document.querySelectorAll(".view-btn");
+    function applyView(view) {
+        if (!cardGrid) return;
+        cardGrid.classList.toggle("is-list", view === "list");
+        viewButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === view)));
+        try { localStorage.setItem("portfolio-view", view); } catch (e) { /* 保存できない環境ではその場限り */ }
+    }
+    let savedView = "grid";
+    try { savedView = localStorage.getItem("portfolio-view") || "grid"; } catch (e) { /* 既定はグリッド */ }
+    applyView(savedView === "list" ? "list" : "grid");
+    viewButtons.forEach((btn) => btn.addEventListener("click", () => applyView(btn.dataset.view)));
+});
